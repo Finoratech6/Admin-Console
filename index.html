@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>FINORATECH — Admin Console</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0c10'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>F</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,8 88,24 82,66 50,92 18,66 12,24' fill='%23050507' stroke='%23ffffff' stroke-width='4'/><polygon points='50,24 68,46 50,68 32,46' fill='%23ffffff'/><rect x='45' y='72' width='10' height='8' fill='%23ffffff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -15,6 +15,7 @@
     --surface:#111217;
     --surface-hover:#171920;
     --line:rgba(255,255,255,.11);
+    --line-strong:rgba(255,255,255,.24);
     --text:#f5f6f8;
     --muted:#969ca8;
     --accent:#ffffff;
@@ -31,15 +32,153 @@
     min-height:100vh;
   }
   .container{max-width:1060px;margin:0 auto;padding:0 22px}
-  .logo{
+
+  /* Brand & Custom Logo */
+  .brand-lockup{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color:var(--text);
+    user-select:none;
+  }
+  .brand-mark{
+    width:32px;
+    height:32px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+  }
+  .brand-mark svg{
+    width:100%;
+    height:100%;
+    overflow:visible;
+  }
+  .logo-text{
     font-family:'Space Grotesk','Inter',sans-serif;
     font-weight:700;
-    letter-spacing:.12em;
-    font-size:1.02rem;
-    text-decoration:none;
-    color:inherit;
+    letter-spacing:.16em;
+    font-size:.98rem;
     text-transform:uppercase;
   }
+
+  /* Intro Splash: Logo + Tulisan Di Bawah Logo */
+  .entry-splash{
+    position:fixed;
+    inset:0;
+    z-index:500;
+    display:grid;
+    place-items:center;
+    padding:24px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255,255,255,.075), transparent 58%),
+      var(--bg);
+    transition:opacity .65s var(--ease-silk), visibility .65s var(--ease-silk);
+  }
+  .entry-splash.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  .splash-inner{
+    text-align:center;
+    max-width:680px;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .splash-logo{
+    width:80px;
+    height:80px;
+    margin:0 auto 24px;
+    opacity:0;
+    transform:translateY(14px) scale(.94);
+    animation:splashLogoIn .9s var(--ease-silk) .12s forwards;
+  }
+  .splash-logo .logo-stroke{
+    stroke-dasharray:260;
+    stroke-dashoffset:260;
+    animation:drawMark 1.05s var(--ease-silk) .18s forwards;
+  }
+  .splash-logo .logo-core{
+    opacity:0;
+    transform:scale(.4);
+    transform-origin:50px 50px;
+    animation:popCore .65s var(--ease-silk) .52s forwards;
+  }
+  .splash-caption-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    opacity:0;
+    transform:translateY(16px);
+    animation:splashUp .9s var(--ease-silk) .45s forwards;
+  }
+  .splash-title{
+    font-family:'Space Grotesk','Inter',sans-serif;
+    font-size:clamp(1.5rem,4.6vw,2.75rem);
+    font-weight:700;
+    letter-spacing:.12em;
+    line-height:1.18;
+    text-transform:uppercase;
+    color:var(--text);
+  }
+  .splash-sub{
+    margin-top:8px;
+    font-size:clamp(.72rem,1.4vw,.84rem);
+    font-weight:600;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .splash-rule{
+    width:0;
+    height:1px;
+    margin:20px auto 18px;
+    background:linear-gradient(90deg, transparent, var(--line-strong), transparent);
+    animation:expandRule .95s var(--ease-silk) .7s forwards;
+  }
+  .splash-actions{
+    opacity:0;
+    animation:splashUp .6s var(--ease-silk) .92s forwards;
+  }
+  .splash-skip{
+    background:none;
+    border:1px solid var(--line);
+    color:var(--muted);
+    border-radius:999px;
+    padding:6px 16px;
+    font-family:inherit;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:color .25s,border-color .25s,background .25s;
+  }
+  .splash-skip:hover{
+    color:var(--text);
+    border-color:var(--accent);
+    background:var(--surface);
+  }
+
+  @keyframes splashLogoIn{
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+  @keyframes drawMark{
+    to{stroke-dashoffset:0}
+  }
+  @keyframes popCore{
+    to{opacity:1;transform:scale(1)}
+  }
+  @keyframes splashUp{
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes expandRule{
+    to{width:min(340px,76vw)}
+  }
+
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     padding:11px 22px;border-radius:999px;font-weight:600;font-size:.85rem;
@@ -70,17 +209,24 @@
     width:100%;
     box-shadow:0 30px 80px rgba(0,0,0,.6);
   }
-  .login-card h2{font-size:1.35rem;margin:14px 0 6px}
+  .login-card h2{font-size:1.35rem;margin:16px 0 6px}
   .login-card p.muted{font-size:.85rem;margin-bottom:20px}
   .field{margin-bottom:14px}
   .field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px;font-weight:600}
-  .field input{
+  .field input,.field textarea{
     width:100%;padding:12px 14px;border-radius:10px;
     border:1px solid var(--line);background:var(--bg);
     color:var(--text);font-family:inherit;font-size:.9rem;
   }
-  .field input:focus{outline:none;border-color:var(--accent)}
-  .actions{display:flex;gap:10px;margin-top:10px}
+  .field textarea{
+    min-height:220px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.8rem;
+    line-height:1.5;
+    resize:vertical;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+  .actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
   .actions .btn{flex:1}
   .setup-link-wrap{margin-bottom:16px}
   .setup-link{background:none;border:0;color:var(--text);font-size:.78rem;cursor:pointer;text-decoration:underline;font-family:inherit}
@@ -108,7 +254,7 @@
   .admin-sub{color:var(--muted);font-size:.88rem;margin-bottom:24px}
 
   .stats-row{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px;
   }
   .stat-card{
     background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;
@@ -144,6 +290,16 @@
     display:flex;justify-content:space-between;align-items:center;
     gap:12px;flex-wrap:wrap;margin-bottom:16px;
   }
+  .vault-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+  .vault-list{display:grid;gap:10px;max-height:420px;overflow-y:auto}
+  .vault-item{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:14px;
+  }
+  .vault-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+  .vault-item-title{font-weight:700;font-size:.88rem}
+  .vault-item-meta{font-size:.73rem;color:var(--muted);margin-bottom:8px}
+  .vault-item-note{font-size:.81rem;color:var(--accent-soft);margin-bottom:10px;white-space:pre-line}
+
   .msg-list{display:grid;gap:12px}
   .msg-card{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px}
   .msg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}
@@ -162,6 +318,20 @@
   .toast.show{transform:translateX(-50%) translateY(0)}
   .toast.err{background:#b91c1c}
 
+  @media(prefers-reduced-motion:reduce){
+    .entry-splash,.splash-logo,.splash-logo .logo-stroke,.splash-logo .logo-core,.splash-caption-wrap,.splash-rule,.splash-actions{
+      animation:none!important;
+      opacity:1!important;
+      transform:none!important;
+      stroke-dashoffset:0!important;
+      width:auto!important;
+    }
+  }
+
+  @media(max-width:860px){
+    .stats-row{grid-template-columns:repeat(2,1fr)}
+    .vault-grid{grid-template-columns:1fr}
+  }
   @media(max-width:720px){
     .stats-row{grid-template-columns:1fr}
     .admin-table th:nth-child(2),.admin-table td:nth-child(2){display:none}
@@ -170,11 +340,43 @@
 </head>
 <body>
 
+<!-- Animasi Masuk: Logo Perisai Geometris + Tulisan Di Bawah Logo -->
+<div class="entry-splash" id="entrySplash" aria-hidden="false">
+  <div class="splash-inner">
+    <div class="splash-logo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none">
+        <polygon class="logo-stroke" points="50,8 88,24 82,66 50,92 18,66 12,24" fill="#050507" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="miter"/>
+        <g class="logo-core">
+          <polygon points="50,24 68,46 50,68 32,46" fill="#ffffff"/>
+          <rect x="45" y="72" width="10" height="8" fill="#ffffff"/>
+        </g>
+      </svg>
+    </div>
+    <div class="splash-caption-wrap">
+      <h1 class="splash-title">WELCOME TO ADMINS FINORATECH</h1>
+      <div class="splash-sub">COMMAND &amp; CONTROL CENTER</div>
+    </div>
+    <div class="splash-rule"></div>
+    <div class="splash-actions">
+      <button type="button" class="splash-skip" id="skipSplashBtn">Masuk Langsung →</button>
+    </div>
+  </div>
+</div>
+
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
-    <span class="logo">FINORATECH</span>
+    <span class="brand-lockup">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <polygon points="50,8 88,24 82,66 50,92 18,66 12,24" fill="#050507" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="miter"/>
+          <polygon points="50,24 68,46 50,68 32,46" fill="#ffffff"/>
+          <rect x="45" y="72" width="10" height="8" fill="#ffffff"/>
+        </svg>
+      </span>
+      <span class="logo-text">FINORATECH</span>
+    </span>
     <h2 id="modalTitle">🔐 Login Admin</h2>
-    <p class="muted" id="modalDesc">Masuk untuk mengelola tautan APK produk dan pesan masuk pengunjung.</p>
+    <p class="muted" id="modalDesc">Masuk untuk mengelola tautan APK produk, cadangan kode website utama, dan pesan masuk.</p>
 
     <div class="setup-link-wrap" id="setupToggleWrap" style="display:none">
       <button type="button" class="setup-link" id="toggleSetupMode">Buat akun admin pertama</button>
@@ -207,7 +409,16 @@
   <div class="admin-header">
     <div class="container">
       <div style="display:flex;align-items:center;gap:12px">
-        <span class="logo">FINORATECH</span>
+        <span class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none">
+              <polygon points="50,8 88,24 82,66 50,92 18,66 12,24" fill="#050507" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="miter"/>
+              <polygon points="50,24 68,46 50,68 32,46" fill="#ffffff"/>
+              <rect x="45" y="72" width="10" height="8" fill="#ffffff"/>
+            </svg>
+          </span>
+          <span class="logo-text">FINORATECH</span>
+        </span>
         <span class="admin-badge">● Admin Console</span>
       </div>
       <div style="display:flex;gap:8px">
@@ -218,16 +429,20 @@
 
   <div class="container admin-content">
     <h1 class="admin-title">Kelola Link APK & Produk</h1>
-    <p class="admin-sub">Perbarui tautan unduhan APK atau status tiap aplikasi. Perubahan otomatis tersinkron ke halaman utama FINORATECH.</p>
+    <p class="admin-sub">Perbarui tautan atau status tiap aplikasi (termasuk Kalkulator, FinoraTools Demo, dan FinoraWeb). Perubahan otomatis tersinkron ke halaman utama FINORATECH.</p>
 
     <div class="stats-row">
       <div class="stat-card">
         <small>Total Produk Ekosistem</small>
-        <b id="statTotalProducts">7</b>
+        <b id="statTotalProducts">8</b>
       </div>
       <div class="stat-card">
-        <small>APK / Link Aktif</small>
+        <small>APK / Link / Demo Aktif</small>
         <b id="statActiveApk">0</b>
+      </div>
+      <div class="stat-card">
+        <small>Cadangan Kode Tersimpan</small>
+        <b id="statSavedCodes">0</b>
       </div>
       <div class="stat-card">
         <small>Pesan Masuk Kontak</small>
@@ -249,6 +464,48 @@
     <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
       <button type="button" class="btn btn-primary" id="adminSaveAll">💾 Simpan Semua</button>
       <button type="button" class="btn btn-ghost" id="adminReset">↺ Reset ke Default</button>
+    </div>
+
+    <!-- Catatan & Cadangan Kode Website Utama -->
+    <div class="admin-section-box" id="codeVaultSection">
+      <div class="admin-section-head">
+        <div>
+          <h3 style="font-size:1.1rem;margin-bottom:4px">🗂️ Catatan &amp; Cadangan Kode Website Utama</h3>
+          <p class="muted" style="font-size:.82rem">Simpan versi kode <code>index.html</code> dan catatan pembaruan agar tidak hilang saat diotak-atik.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearVaultFormBtn">🧹 Bersihkan Form</button>
+      </div>
+
+      <div class="vault-grid">
+        <div>
+          <div class="field">
+            <label for="vaultLabel">Judul Versi / Label Pembaruan</label>
+            <input type="text" id="vaultLabel" placeholder="Contoh: v1.4 — Tambah Modal Kalkulator & FinoraWeb Demo">
+          </div>
+          <div class="field">
+            <label for="vaultNote">Catatan Perubahan / Catatan Admin</label>
+            <input type="text" id="vaultNote" placeholder="Contoh: Aman sebelum eksperimen animasi header atau perubahan layout">
+          </div>
+          <div class="field">
+            <label for="vaultCode">Kode HTML Website Utama (<code>index.html</code>)</label>
+            <textarea id="vaultCode" placeholder="Tempel kode lengkap index.html di sini untuk disimpan sebagai cadangan..."></textarea>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="saveCodeVaultBtn">💾 Simpan Cadangan Kode</button>
+            <button type="button" class="btn btn-ghost" id="copyVaultCodeBtn">📋 Salin Kode</button>
+            <button type="button" class="btn btn-ghost" id="downloadVaultCodeBtn">⬇ Unduh .html</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="field">
+            <label>Daftar Cadangan Tersimpan</label>
+          </div>
+          <div class="vault-list" id="vaultList">
+            <p class="muted" style="font-size:.84rem">Belum ada cadangan kode tersimpan.</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="admin-section-box">
@@ -281,7 +538,7 @@ const firebaseConfig = {
 };
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, set, get, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, set, get, push, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 let db = null;
 let firebaseReady = false;
@@ -293,20 +550,38 @@ try {
   console.warn('Firebase error:', e.message);
 }
 
+const entrySplash = document.getElementById('entrySplash');
+function dismissSplash(){
+  if (!entrySplash || entrySplash.classList.contains('hide')) return;
+  entrySplash.classList.add('hide');
+  entrySplash.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    entrySplash.style.display = 'none';
+  }, 680);
+}
+document.getElementById('skipSplashBtn')?.addEventListener('click', dismissSplash);
+const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+setTimeout(dismissSplash, prefersReduced ? 450 : 2150);
+
 const DEFAULT_PRODUCTS = [
   { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Catat arus kas, atur anggaran bulanan, dan pantau target tabungan dalam satu dasbor yang aman.', apk:'', type:'soon' },
   { id:'catatan',  icon:'📒', name:'Catatan Pro',     desc:'Tulis ide, ringkasan kerja, dan daftar tugas harian dengan tampilan fokus yang bebas gangguan.', apk:'', type:'soon' },
   { id:'shiftku',  icon:'📅', name:'ShiftKu',         desc:'Susun jadwal giliran kerja dan atur pembagian shift tim agar operasional tetap rapi tanpa bentrok.', apk:'', type:'soon' },
   { id:'learn',    icon:'🎓', name:'FinoraLearn',     desc:'Belajar konsep praktis lewat latihan interaktif bertahap yang menyesuaikan ritme pemahamanmu.', apk:'#learn-demo', type:'demo' },
   { id:'ai',       icon:'🤖', name:'FinoraAI',        desc:'Asisten tanya jawab cepat untuk membantu merangkum ide, menyusun langkah kerja, dan menjawab pertanyaan harian.', apk:'#demo', type:'demo' },
-  { id:'tools',    icon:'🛠️', name:'FinoraTools',     desc:'Kumpulan utilitas dan konverter praktis siap pakai untuk mempercepat pekerjaan digital sehari-hari.', apk:'', type:'soon' },
-  { id:'web',      icon:'🌐', name:'FinoraWeb',       desc:'Bangun halaman web yang ringan, responsif, dan siap tampil profesional untuk kebutuhan personal maupun usaha.', apk:'#contact', type:'link' }
+  { id:'kalkulator', icon:'🧮', name:'Kalkulator',    desc:'Simulasi proyeksi nilai akhir dan cek cepat rasio fundamental langsung di browser.', apk:'#kalkulator-modal', type:'demo' },
+  { id:'tools',    icon:'🛠️', name:'FinoraTools Demo', desc:'Coba demo utilitas cepat (pembagian nominal & target persentase) langsung di browser.', apk:'#finoratools-demo', type:'demo' },
+  { id:'web',      icon:'🌐', name:'FinoraWeb',       desc:'Bangun halaman web yang ringan, responsif, dan siap tampil profesional untuk kebutuhan personal maupun usaha.', apk:'#finoraweb-demo', type:'demo' }
 ];
 
 const ADMIN_LIST_KEY = 'finora_admins';
 const PRODUCTS_KEY = 'products';
 const MESSAGES_KEY = 'contact_messages';
+const CODE_VAULT_FIREBASE_KEY = 'admin_code_vault';
+const CODE_VAULT_LOCAL_KEY = 'finora_admin_code_vault_v1';
+
 let productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+let vaultCache = [];
 
 let toastTimer;
 function showToast(msg, isErr=false){
@@ -326,11 +601,13 @@ function escapeHtml(s){
 function updateStats(){
   const totalEl = document.getElementById('statTotalProducts');
   const activeEl = document.getElementById('statActiveApk');
+  const vaultEl = document.getElementById('statSavedCodes');
   if (totalEl) totalEl.textContent = String(productsCache.length);
   if (activeEl) {
-    const activeCount = productsCache.filter(p => (p.type === 'apk' && p.apk) || p.type === 'link').length;
+    const activeCount = productsCache.filter(p => (p.type === 'apk' && p.apk) || p.type === 'link' || p.type === 'demo').length;
     activeEl.textContent = String(activeCount);
   }
+  if (vaultEl) vaultEl.textContent = String(vaultCache.length);
 }
 
 async function getAdminList(){
@@ -350,15 +627,24 @@ async function hashPassword(pw){
 }
 
 async function loadProducts(){
-  if (!firebaseReady) { renderAdminTable(); return; }
-  try {
-    const snap = await get(ref(db, PRODUCTS_KEY));
-    if (snap.exists()) {
-      productsCache = snap.val();
-    } else {
-      await set(ref(db, PRODUCTS_KEY), DEFAULT_PRODUCTS);
-    }
-  } catch(e) {}
+  if (firebaseReady) {
+    try {
+      const snap = await get(ref(db, PRODUCTS_KEY));
+      if (snap.exists() && Array.isArray(snap.val())) {
+        const remote = snap.val();
+        const merged = DEFAULT_PRODUCTS.map(def => {
+          const found = remote.find(r => r && r.id === def.id);
+          return found ? { ...def, ...found } : def;
+        });
+        remote.forEach(r => {
+          if (r && r.id && !merged.some(m => m.id === r.id)) merged.push(r);
+        });
+        productsCache = merged;
+      } else {
+        await set(ref(db, PRODUCTS_KEY), DEFAULT_PRODUCTS);
+      }
+    } catch(e) {}
+  }
   renderAdminTable();
 }
 
@@ -366,11 +652,11 @@ function renderAdminTable(){
   const body = document.getElementById('adminTableBody');
   body.innerHTML = productsCache.map((p, i) => `
     <tr>
-      <td><span class="prod-name">${p.icon} ${p.name}</span></td>
+      <td><span class="prod-name">${p.icon} ${escapeHtml(p.name)}</span></td>
       <td style="font-size:1.4rem">${p.icon}</td>
       <td>
-        <input type="text" class="apk-input" data-idx="${i}" value="${escapeAttr(p.apk)}" placeholder="https://... (kosongkan jika belum ada)">
-        <small class="muted" style="font-size:.72rem;display:block;margin-top:4px">Tipe: ${p.type}</small>
+        <input type="text" class="apk-input" data-idx="${i}" value="${escapeAttr(p.apk)}" placeholder="https://... atau #anchor (kosongkan jika belum ada)">
+        <small class="muted" style="font-size:.72rem;display:block;margin-top:4px">Tipe: ${escapeHtml(p.type)}</small>
       </td>
       <td>
         <div class="admin-actions">
@@ -417,6 +703,156 @@ document.getElementById('adminReset').addEventListener('click', async () => {
   } catch(e) {
     showToast('Gagal reset: ' + e.message, true);
   }
+});
+
+function saveVaultLocal(list){
+  try { localStorage.setItem(CODE_VAULT_LOCAL_KEY, JSON.stringify(list)); } catch {}
+}
+function loadVaultLocal(){
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CODE_VAULT_LOCAL_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
+
+async function loadCodeVault(){
+  vaultCache = loadVaultLocal();
+  if (firebaseReady) {
+    try {
+      const snap = await get(ref(db, CODE_VAULT_FIREBASE_KEY));
+      if (snap.exists()) {
+        const remoteList = Object.entries(snap.val()).map(([id, val]) => ({ id, ...(val || {}) }));
+        remoteList.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        vaultCache = remoteList;
+        saveVaultLocal(vaultCache);
+      }
+    } catch {}
+  }
+  renderVaultList();
+  updateStats();
+}
+
+function renderVaultList(){
+  const listEl = document.getElementById('vaultList');
+  if (!listEl) return;
+  if (!vaultCache.length) {
+    listEl.innerHTML = `<p class="muted" style="font-size:.84rem">Belum ada cadangan kode tersimpan. Tempel kode website utama di sebelah kiri lalu klik <b>Simpan Cadangan Kode</b>.</p>`;
+    return;
+  }
+  listEl.innerHTML = vaultCache.map((item, idx) => {
+    const dt = item.createdAt ? new Date(item.createdAt).toLocaleString('id-ID') : 'Tersimpan';
+    const sizeKb = ((String(item.code || '').length) / 1024).toFixed(1);
+    return `
+      <div class="vault-item">
+        <div class="vault-item-head">
+          <div class="vault-item-title">${escapeHtml(item.label || 'Cadangan Kode')}</div>
+          <span class="msg-meta">${sizeKb} KB</span>
+        </div>
+        <div class="vault-item-meta">${escapeHtml(dt)}</div>
+        ${item.note ? `<div class="vault-item-note">${escapeHtml(item.note)}</div>` : ''}
+        <div class="msg-actions">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="loadVaultIntoEditor(${idx})">📂 Muat ke Form</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="copyVaultItem(${idx})">📋 Salin</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteVaultItem(${idx})">🗑 Hapus</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+document.getElementById('saveCodeVaultBtn').addEventListener('click', async () => {
+  const label = document.getElementById('vaultLabel').value.trim();
+  const note = document.getElementById('vaultNote').value.trim();
+  const code = document.getElementById('vaultCode').value;
+
+  if (!code.trim()) {
+    showToast('Tempel kode website utama terlebih dahulu.', true);
+    return;
+  }
+
+  const entry = {
+    label: label || `Cadangan ${new Date().toLocaleString('id-ID')}`,
+    note,
+    code,
+    createdAt: new Date().toISOString()
+  };
+
+  if (firebaseReady) {
+    try {
+      const newRef = await push(ref(db, CODE_VAULT_FIREBASE_KEY), entry);
+      entry.id = newRef.key;
+    } catch {}
+  }
+
+  vaultCache.unshift(entry);
+  saveVaultLocal(vaultCache);
+  renderVaultList();
+  updateStats();
+  showToast('Cadangan kode & catatan admin tersimpan!');
+});
+
+window.loadVaultIntoEditor = function(idx){
+  const item = vaultCache[idx];
+  if (!item) return;
+  document.getElementById('vaultLabel').value = item.label || '';
+  document.getElementById('vaultNote').value = item.note || '';
+  document.getElementById('vaultCode').value = item.code || '';
+  showToast('Cadangan dimuat ke form.');
+};
+
+window.copyVaultItem = async function(idx){
+  const item = vaultCache[idx];
+  if (!item?.code) return;
+  try {
+    await navigator.clipboard.writeText(item.code);
+    showToast('Kode cadangan disalin ke clipboard!');
+  } catch {
+    showToast('Gagal menyalin kode.', true);
+  }
+};
+
+window.deleteVaultItem = async function(idx){
+  const item = vaultCache[idx];
+  if (!item) return;
+  if (!confirm('Hapus cadangan kode ini?')) return;
+  if (firebaseReady && item.id) {
+    try { await remove(ref(db, `${CODE_VAULT_FIREBASE_KEY}/${item.id}`)); } catch {}
+  }
+  vaultCache.splice(idx, 1);
+  saveVaultLocal(vaultCache);
+  renderVaultList();
+  updateStats();
+  showToast('Cadangan dihapus.');
+};
+
+document.getElementById('copyVaultCodeBtn').addEventListener('click', async () => {
+  const code = document.getElementById('vaultCode').value;
+  if (!code.trim()) { showToast('Tidak ada kode di form untuk disalin.', true); return; }
+  try {
+    await navigator.clipboard.writeText(code);
+    showToast('Kode di form disalin!');
+  } catch {
+    showToast('Gagal menyalin kode.', true);
+  }
+});
+
+document.getElementById('downloadVaultCodeBtn').addEventListener('click', () => {
+  const code = document.getElementById('vaultCode').value;
+  if (!code.trim()) { showToast('Tidak ada kode untuk diunduh.', true); return; }
+  const blob = new Blob([code], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'index-backup.html';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('File index-backup.html diunduh.');
+});
+
+document.getElementById('clearVaultFormBtn').addEventListener('click', () => {
+  document.getElementById('vaultLabel').value = '';
+  document.getElementById('vaultNote').value = '';
+  document.getElementById('vaultCode').value = '';
 });
 
 async function loadAdminMessages(){
@@ -499,6 +935,7 @@ function openDashboard(){
   loginScreen.style.display = 'none';
   adminPanel.classList.add('show');
   loadProducts();
+  loadCodeVault();
   loadAdminMessages();
 }
 
@@ -513,7 +950,7 @@ function setModalMode(mode){
     loginFormDiv.style.display = 'block';
     registerFormDiv.style.display = 'none';
     modalTitle.textContent = '🔐 Login Admin';
-    modalDesc.textContent = 'Masuk untuk mengelola tautan APK produk dan pesan masuk pengunjung.';
+    modalDesc.textContent = 'Masuk untuk mengelola tautan APK produk, cadangan kode website utama, dan pesan masuk.';
     toggleSetupModeBtn.textContent = 'Buat akun admin pertama';
   }
 }
