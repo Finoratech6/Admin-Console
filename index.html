@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="black">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +7,15 @@
 <title>FINORATECH — Admin Console</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,8 88,24 82,66 50,92 18,66 12,24' fill='%23050507' stroke='%23ffffff' stroke-width='4'/><polygon points='50,24 68,46 50,68 32,46' fill='%23ffffff'/><rect x='45' y='72' width='10' height='8' fill='%23ffffff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
+  :root,
+  [data-theme="black"]{
     --bg:#050507;
-    --bg-2:#0d0e12;
-    --surface:#111217;
+    --bg-veil:rgba(5,5,7,.76);
+    --bg-2:rgba(13,14,18,.84);
+    --surface:rgba(17,18,23,.76);
+    --surface-solid:#111217;
     --surface-hover:#171920;
     --line:rgba(255,255,255,.11);
     --line-strong:rgba(255,255,255,.24);
@@ -21,8 +24,29 @@
     --accent:#ffffff;
     --accent-soft:#cbd5e1;
     --btn-ink:#07080b;
+    --watermark-opacity:.13;
     --ease-silk:cubic-bezier(.19,1,.22,1);
+    --ease-mech:cubic-bezier(.22,1,.36,1);
   }
+  [data-theme="darkgray"]{
+    --bg:#1c1f26;
+    --bg-veil:rgba(28,31,38,.78);
+    --bg-2:rgba(36,40,49,.86);
+    --surface:rgba(43,48,59,.78);
+    --surface-solid:#2b303b;
+    --surface-hover:#343a47;
+    --line:rgba(255,255,255,.15);
+    --line-strong:rgba(255,255,255,.3);
+    --text:#f8fafc;
+    --muted:#b4bcc8;
+    --accent:#ffffff;
+    --accent-soft:#e2e8f0;
+    --btn-ink:#14171d;
+    --watermark-opacity:.16;
+    --ease-silk:cubic-bezier(.19,1,.22,1);
+    --ease-mech:cubic-bezier(.22,1,.36,1);
+  }
+
   *{margin:0;padding:0;box-sizing:border-box}
   body{
     font-family:'Inter',system-ui,sans-serif;
@@ -30,7 +54,37 @@
     color:var(--text);
     line-height:1.6;
     min-height:100vh;
+    position:relative;
+    transition:background .35s var(--ease-silk), color .35s var(--ease-silk);
   }
+
+  /* Background Hitam Transparan + Logo Berlian-Perisai di Tengah */
+  .bg-watermark{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 48%, rgba(255,255,255,.045), transparent 62%),
+      var(--bg-veil);
+    transition:background .35s var(--ease-silk);
+  }
+  .bg-watermark svg{
+    width:min(440px, 78vw);
+    height:min(440px, 78vw);
+    opacity:var(--watermark-opacity);
+    filter:drop-shadow(0 24px 60px rgba(0,0,0,.65));
+    transition:opacity .35s var(--ease-silk);
+  }
+
+  .login-screen, #adminPanel{
+    position:relative;
+    z-index:1;
+  }
+
   .container{max-width:1060px;margin:0 auto;padding:0 22px}
 
   /* Brand & Custom Logo */
@@ -41,6 +95,7 @@
     text-decoration:none;
     color:var(--text);
     user-select:none;
+    min-width:0;
   }
   .brand-mark{
     width:32px;
@@ -57,12 +112,13 @@
   .logo-text{
     font-family:'Space Grotesk','Inter',sans-serif;
     font-weight:700;
-    letter-spacing:.16em;
-    font-size:.98rem;
+    letter-spacing:.14em;
+    font-size:.95rem;
     text-transform:uppercase;
+    white-space:nowrap;
   }
 
-  /* Intro Splash: Logo + Tulisan Di Bawah Logo */
+  /* Intro Splash: Transformers Mechanical Glide & Smooth Lock */
   .entry-splash{
     position:fixed;
     inset:0;
@@ -71,9 +127,9 @@
     place-items:center;
     padding:24px;
     background:
-      radial-gradient(circle at 50% 42%, rgba(255,255,255,.075), transparent 58%),
-      var(--bg);
-    transition:opacity .65s var(--ease-silk), visibility .65s var(--ease-silk);
+      radial-gradient(circle at 50% 44%, rgba(255,255,255,.07), transparent 60%),
+      #050507;
+    transition:opacity .9s var(--ease-mech), visibility .9s var(--ease-mech);
   }
   .entry-splash.hide{
     opacity:0;
@@ -82,101 +138,156 @@
   }
   .splash-inner{
     text-align:center;
-    max-width:680px;
+    max-width:740px;
     width:100%;
     display:flex;
     flex-direction:column;
     align-items:center;
   }
-  .splash-logo{
-    width:80px;
-    height:80px;
+  .splash-emblem-wrap{
+    position:relative;
+    width:148px;
+    height:148px;
     margin:0 auto 24px;
+    display:grid;
+    place-items:center;
+  }
+  .impact-ring{
+    position:absolute;
+    inset:8px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.42);
     opacity:0;
-    transform:translateY(14px) scale(.94);
-    animation:splashLogoIn .9s var(--ease-silk) .12s forwards;
+    transform:scale(.6);
   }
-  .splash-logo .logo-stroke{
-    stroke-dasharray:260;
-    stroke-dashoffset:260;
-    animation:drawMark 1.05s var(--ease-silk) .18s forwards;
+  .entry-splash.playing .impact-ring{
+    animation:impactWaveSlow 1.45s var(--ease-mech) 1.55s forwards;
   }
-  .splash-logo .logo-core{
-    opacity:0;
-    transform:scale(.4);
-    transform-origin:50px 50px;
-    animation:popCore .65s var(--ease-silk) .52s forwards;
+  .splash-emblem{
+    width:132px;
+    height:132px;
+    overflow:visible;
   }
+  .entry-splash.playing .splash-emblem{
+    animation:armorSettleSlow .95s var(--ease-mech) 1.48s both;
+  }
+  .tf-part{opacity:0}
+  .entry-splash.playing .tf-top{
+    animation:glideTopSlow 1.25s var(--ease-mech) .2s forwards;
+  }
+  .entry-splash.playing .tf-left{
+    animation:glideLeftSlow 1.25s var(--ease-mech) .48s forwards;
+  }
+  .entry-splash.playing .tf-right{
+    animation:glideRightSlow 1.25s var(--ease-mech) .48s forwards;
+  }
+  .entry-splash.playing .tf-core{
+    animation:glideCoreSlow 1.2s var(--ease-mech) .82s forwards;
+  }
+  .entry-splash.playing .tf-shield{
+    animation:glideBottomSlow 1.25s var(--ease-mech) 1.08s forwards;
+  }
+
   .splash-caption-wrap{
     display:flex;
     flex-direction:column;
     align-items:center;
     opacity:0;
-    transform:translateY(16px);
-    animation:splashUp .9s var(--ease-silk) .45s forwards;
+    transform:translateY(14px);
+  }
+  .entry-splash.playing .splash-caption-wrap{
+    animation:captionRevealSlow 1.15s var(--ease-mech) 1.45s forwards;
   }
   .splash-title{
     font-family:'Space Grotesk','Inter',sans-serif;
-    font-size:clamp(1.5rem,4.6vw,2.75rem);
+    font-size:clamp(1.4rem,4vw,2.25rem);
     font-weight:700;
-    letter-spacing:.12em;
-    line-height:1.18;
+    letter-spacing:.18em;
+    line-height:1.2;
     text-transform:uppercase;
-    color:var(--text);
+    color:#f5f6f8;
   }
-  .splash-sub{
-    margin-top:8px;
-    font-size:clamp(.72rem,1.4vw,.84rem);
-    font-weight:600;
-    letter-spacing:.26em;
+  .splash-cmd-title{
+    margin-top:10px;
+    font-family:'Chakra Petch','Space Grotesk',sans-serif;
+    font-size:clamp(.98rem,2.6vw,1.52rem);
+    font-weight:700;
+    letter-spacing:.28em;
+    line-height:1.25;
     text-transform:uppercase;
-    color:var(--muted);
+    color:#ffffff;
+    text-shadow:0 0 24px rgba(255,255,255,.16);
   }
   .splash-rule{
     width:0;
     height:1px;
     margin:20px auto 18px;
-    background:linear-gradient(90deg, transparent, var(--line-strong), transparent);
-    animation:expandRule .95s var(--ease-silk) .7s forwards;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+  }
+  .entry-splash.playing .splash-rule{
+    animation:expandRuleSlow 1.25s var(--ease-mech) 1.65s forwards;
   }
   .splash-actions{
     opacity:0;
-    animation:splashUp .6s var(--ease-silk) .92s forwards;
+  }
+  .entry-splash.playing .splash-actions{
+    animation:captionRevealSlow .9s var(--ease-mech) 1.95s forwards;
   }
   .splash-skip{
     background:none;
-    border:1px solid var(--line);
-    color:var(--muted);
+    border:1px solid rgba(255,255,255,.16);
+    color:#a1a8b5;
     border-radius:999px;
-    padding:6px 16px;
+    padding:7px 18px;
     font-family:inherit;
     font-size:.72rem;
     font-weight:600;
-    letter-spacing:.1em;
+    letter-spacing:.12em;
     text-transform:uppercase;
     cursor:pointer;
     transition:color .25s,border-color .25s,background .25s;
   }
   .splash-skip:hover{
-    color:var(--text);
-    border-color:var(--accent);
-    background:var(--surface);
+    color:#fff;
+    border-color:#fff;
+    background:#111217;
   }
 
-  @keyframes splashLogoIn{
-    to{opacity:1;transform:translateY(0) scale(1)}
+  @keyframes glideTopSlow{
+    0%{opacity:0;transform:translateY(-28px)}
+    100%{opacity:1;transform:translateY(0)}
   }
-  @keyframes drawMark{
-    to{stroke-dashoffset:0}
+  @keyframes glideLeftSlow{
+    0%{opacity:0;transform:translate(-28px, -6px)}
+    100%{opacity:1;transform:translate(0, 0)}
   }
-  @keyframes popCore{
-    to{opacity:1;transform:scale(1)}
+  @keyframes glideRightSlow{
+    0%{opacity:0;transform:translate(28px, -6px)}
+    100%{opacity:1;transform:translate(0, 0)}
   }
-  @keyframes splashUp{
-    to{opacity:1;transform:translateY(0)}
+  @keyframes glideCoreSlow{
+    0%{opacity:0;transform:scale(.78)}
+    100%{opacity:1;transform:scale(1)}
   }
-  @keyframes expandRule{
-    to{width:min(340px,76vw)}
+  @keyframes glideBottomSlow{
+    0%{opacity:0;transform:translateY(28px)}
+    100%{opacity:1;transform:translateY(0)}
+  }
+  @keyframes armorSettleSlow{
+    0%{transform:scale(1.025)}
+    100%{transform:scale(1)}
+  }
+  @keyframes impactWaveSlow{
+    0%{opacity:.55;transform:scale(.7)}
+    100%{opacity:0;transform:scale(1.45)}
+  }
+  @keyframes captionRevealSlow{
+    0%{opacity:0;transform:translateY(14px)}
+    100%{opacity:1;transform:translateY(0)}
+  }
+  @keyframes expandRuleSlow{
+    0%{width:0;opacity:0}
+    100%{width:min(380px,82vw);opacity:1}
   }
 
   .btn{
@@ -202,6 +313,8 @@
   }
   .login-card{
     background:var(--bg-2);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
     border:1px solid var(--line);
     border-radius:22px;
     padding:32px;
@@ -215,8 +328,12 @@
   .field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px;font-weight:600}
   .field input,.field textarea{
     width:100%;padding:12px 14px;border-radius:10px;
-    border:1px solid var(--line);background:var(--bg);
+    border:1px solid var(--line);background:rgba(5,5,7,.65);
     color:var(--text);font-family:inherit;font-size:.9rem;
+  }
+  [data-theme="darkgray"] .field input,
+  [data-theme="darkgray"] .field textarea{
+    background:rgba(22,25,31,.72);
   }
   .field textarea{
     min-height:220px;
@@ -235,20 +352,151 @@
   .success{color:#4ade80;font-size:.8rem;margin-top:6px;display:none}
   .success.show{display:block}
 
+  /* Header + Pojok Kanan Dropdown Menu */
   #adminPanel{display:none;padding-bottom:64px}
   #adminPanel.show{display:block}
   .admin-header{
-    position:sticky;top:0;background:var(--bg-2);
-    border-bottom:1px solid var(--line);z-index:10;
+    position:sticky;
+    top:0;
+    background:var(--bg-2);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    z-index:30;
   }
   .admin-header .container{
-    display:flex;align-items:center;justify-content:space-between;
-    height:64px;gap:12px;flex-wrap:wrap;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:64px;
+    gap:10px;
+    flex-wrap:nowrap;
+  }
+  .header-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
   }
   .admin-badge{
-    font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;
-    background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.3);
+    font-size:.68rem;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:999px;
+    background:rgba(34,197,94,.15);
+    color:#4ade80;
+    border:1px solid rgba(34,197,94,.3);
+    white-space:nowrap;
   }
+
+  .header-menu-wrap{
+    position:relative;
+    flex-shrink:0;
+  }
+  .menu-trigger{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--text);
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    transition:border-color .25s, background .25s, transform .2s var(--ease-silk);
+  }
+  .menu-trigger:hover,
+  .menu-trigger[aria-expanded="true"]{
+    border-color:var(--accent);
+    background:var(--surface-hover);
+  }
+  .menu-trigger:active{transform:scale(.95)}
+
+  .admin-dropdown{
+    position:absolute;
+    top:calc(100% + 10px);
+    right:0;
+    width:238px;
+    background:var(--surface-solid);
+    border:1px solid var(--line-strong);
+    border-radius:16px;
+    padding:8px;
+    box-shadow:0 22px 54px rgba(0,0,0,.68);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-8px) scale(.97);
+    transform-origin:top right;
+    transition:opacity .22s var(--ease-silk), transform .22s var(--ease-silk), visibility .22s;
+    z-index:50;
+  }
+  .admin-dropdown.open{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0) scale(1);
+  }
+  .dropdown-label{
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding:6px 10px 4px;
+  }
+  .dropdown-item{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 11px;
+    border-radius:10px;
+    border:0;
+    background:transparent;
+    color:var(--text);
+    font-family:inherit;
+    font-size:.83rem;
+    font-weight:500;
+    text-align:left;
+    cursor:pointer;
+    transition:background .18s, color .18s;
+  }
+  .dropdown-item:hover{
+    background:var(--surface-hover);
+  }
+  .dropdown-item-left{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+  }
+  .theme-swatch{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.35);
+    flex-shrink:0;
+  }
+  .swatch-black{background:#050507}
+  .swatch-darkgray{background:#2b303b}
+  .theme-check{
+    font-size:.78rem;
+    color:#4ade80;
+    font-weight:700;
+    opacity:0;
+  }
+  .dropdown-item.active .theme-check{opacity:1}
+  .dropdown-divider{
+    height:1px;
+    background:var(--line);
+    margin:6px 4px;
+  }
+  .dropdown-item.danger{
+    color:#ff8a8a;
+    font-weight:600;
+  }
+  .dropdown-item.danger:hover{
+    background:rgba(239,68,68,.16);
+  }
+
   .admin-content{padding:32px 0}
   .admin-title{font-size:1.6rem;margin-bottom:6px}
   .admin-sub{color:var(--muted);font-size:.88rem;margin-bottom:24px}
@@ -257,13 +505,21 @@
     display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px;
   }
   .stat-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;
+    background:var(--surface);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px;
   }
   .stat-card small{display:block;font-size:.74rem;color:var(--muted);margin-bottom:4px}
   .stat-card b{font-size:1.35rem;color:var(--text)}
 
   .admin-table{
-    width:100%;border-collapse:collapse;background:var(--surface);
+    width:100%;border-collapse:collapse;
+    background:var(--surface);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
     border-radius:16px;overflow:hidden;border:1px solid var(--line);
   }
   .admin-table th,.admin-table td{
@@ -277,13 +533,20 @@
   .admin-table tr:last-child td{border-bottom:0}
   .admin-table td input{
     width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);
-    background:var(--bg);color:var(--text);font-family:inherit;font-size:.83rem;
+    background:rgba(5,5,7,.65);color:var(--text);font-family:inherit;font-size:.83rem;
+  }
+  [data-theme="darkgray"] .admin-table td input{
+    background:rgba(22,25,31,.72);
   }
   .prod-name{font-weight:600;display:flex;align-items:center;gap:8px}
   .admin-actions{display:flex;gap:6px;flex-wrap:wrap}
 
   .admin-section-box{
-    margin-top:36px;background:var(--surface);border:1px solid var(--line);
+    margin-top:36px;
+    background:var(--surface);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--line);
     border-radius:16px;padding:22px;
   }
   .admin-section-head{
@@ -319,11 +582,10 @@
   .toast.err{background:#b91c1c}
 
   @media(prefers-reduced-motion:reduce){
-    .entry-splash,.splash-logo,.splash-logo .logo-stroke,.splash-logo .logo-core,.splash-caption-wrap,.splash-rule,.splash-actions{
+    .entry-splash,.splash-emblem,.impact-ring,.tf-part,.splash-caption-wrap,.splash-rule,.splash-actions{
       animation:none!important;
       opacity:1!important;
       transform:none!important;
-      stroke-dashoffset:0!important;
       width:auto!important;
     }
   }
@@ -335,26 +597,89 @@
   @media(max-width:720px){
     .stats-row{grid-template-columns:1fr}
     .admin-table th:nth-child(2),.admin-table td:nth-child(2){display:none}
+    .logo-text{font-size:.85rem;letter-spacing:.1em}
+    .admin-badge{font-size:.63rem;padding:3px 8px}
+    .splash-cmd-title{letter-spacing:.16em}
   }
 </style>
 </head>
 <body>
 
-<!-- Animasi Masuk: Logo Perisai Geometris + Tulisan Di Bawah Logo -->
-<div class="entry-splash" id="entrySplash" aria-hidden="false">
+<!-- Background Hitam Transparan dengan Watermark Logo Berlian-Perisai di Tengah -->
+<div class="bg-watermark" aria-hidden="true">
+  <svg viewBox="0 0 200 200" fill="none">
+    <defs>
+      <linearGradient id="wmMetalLight" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="50%" stop-color="#9aa3b2"/>
+        <stop offset="100%" stop-color="#4b5362"/>
+      </linearGradient>
+      <linearGradient id="wmMetalDark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#353b47"/>
+        <stop offset="100%" stop-color="#111319"/>
+      </linearGradient>
+      <linearGradient id="wmGoldRim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e2d1a7"/>
+        <stop offset="100%" stop-color="#8b7a54"/>
+      </linearGradient>
+    </defs>
+    <polygon points="62,32 94,32 82,45 50,45" fill="url(#wmMetalDark)" stroke="url(#wmMetalLight)" stroke-width="2"/>
+    <polygon points="138,32 106,32 118,45 150,45" fill="url(#wmMetalDark)" stroke="url(#wmMetalLight)" stroke-width="2"/>
+    <polygon points="94,32 100,24 106,32 100,45" fill="url(#wmMetalLight)"/>
+    <polygon points="40,52 66,52 84,122 52,82" fill="url(#wmMetalDark)" stroke="url(#wmMetalLight)" stroke-width="2"/>
+    <polygon points="160,52 134,52 116,122 148,82" fill="url(#wmMetalDark)" stroke="url(#wmMetalLight)" stroke-width="2"/>
+    <polygon points="96,42 74,66 96,128 96,92 84,68 96,54" fill="url(#wmMetalLight)"/>
+    <polygon points="104,42 126,66 104,128 104,92 116,68 104,54" fill="url(#wmMetalDark)" stroke="url(#wmGoldRim)" stroke-width="1.5"/>
+    <polygon points="100,58 110,69 100,82 90,69" fill="url(#wmGoldRim)"/>
+    <path d="M46 92 C58 134 78 156 100 172 C122 156 142 134 154 92 L138 106 C128 134 114 148 100 160 C86 148 72 134 62 106 Z" fill="url(#wmMetalDark)" stroke="url(#wmGoldRim)" stroke-width="1.8"/>
+  </svg>
+</div>
+
+<!-- Animasi Masuk ala Transformers (Perlambat & Halus + COMMAND & CONTROL CENTER) -->
+<div class="entry-splash playing" id="entrySplash" aria-hidden="false">
   <div class="splash-inner">
-    <div class="splash-logo" aria-hidden="true">
-      <svg viewBox="0 0 100 100" fill="none">
-        <polygon class="logo-stroke" points="50,8 88,24 82,66 50,92 18,66 12,24" fill="#050507" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="miter"/>
-        <g class="logo-core">
-          <polygon points="50,24 68,46 50,68 32,46" fill="#ffffff"/>
-          <rect x="45" y="72" width="10" height="8" fill="#ffffff"/>
+    <div class="splash-emblem-wrap" aria-hidden="true">
+      <div class="impact-ring"></div>
+      <svg class="splash-emblem" viewBox="0 0 200 200" fill="none">
+        <defs>
+          <linearGradient id="spMetalLight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="50%" stop-color="#a3acb9"/>
+            <stop offset="100%" stop-color="#4e5665"/>
+          </linearGradient>
+          <linearGradient id="spMetalDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2f3542"/>
+            <stop offset="100%" stop-color="#0f1117"/>
+          </linearGradient>
+          <linearGradient id="spGoldRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ebd9ad"/>
+            <stop offset="100%" stop-color="#8c7a52"/>
+          </linearGradient>
+        </defs>
+        <g class="tf-part tf-top">
+          <polygon points="62,32 94,32 82,45 50,45" fill="url(#spMetalDark)" stroke="url(#spMetalLight)" stroke-width="2"/>
+          <polygon points="138,32 106,32 118,45 150,45" fill="url(#spMetalDark)" stroke="url(#spMetalLight)" stroke-width="2"/>
+          <polygon points="94,32 100,24 106,32 100,45" fill="url(#spMetalLight)"/>
+        </g>
+        <g class="tf-part tf-left">
+          <polygon points="40,52 66,52 84,122 52,82" fill="url(#spMetalDark)" stroke="url(#spMetalLight)" stroke-width="2"/>
+        </g>
+        <g class="tf-part tf-right">
+          <polygon points="160,52 134,52 116,122 148,82" fill="url(#spMetalDark)" stroke="url(#spMetalLight)" stroke-width="2"/>
+        </g>
+        <g class="tf-part tf-core">
+          <polygon points="96,42 74,66 96,128 96,92 84,68 96,54" fill="url(#spMetalLight)"/>
+          <polygon points="104,42 126,66 104,128 104,92 116,68 104,54" fill="url(#spMetalDark)" stroke="url(#spGoldRim)" stroke-width="1.5"/>
+          <polygon points="100,58 110,69 100,82 90,69" fill="url(#spGoldRim)"/>
+        </g>
+        <g class="tf-part tf-shield">
+          <path d="M46 92 C58 134 78 156 100 172 C122 156 142 134 154 92 L138 106 C128 134 114 148 100 160 C86 148 72 134 62 106 Z" fill="url(#spMetalDark)" stroke="url(#spGoldRim)" stroke-width="1.8"/>
         </g>
       </svg>
     </div>
     <div class="splash-caption-wrap">
-      <h1 class="splash-title">WELCOME TO ADMINS FINORATECH</h1>
-      <div class="splash-sub">COMMAND &amp; CONTROL CENTER</div>
+      <h1 class="splash-title">FINORA ADMIN</h1>
+      <div class="splash-cmd-title">COMMAND &amp; CONTROL CENTER</div>
     </div>
     <div class="splash-rule"></div>
     <div class="splash-actions">
@@ -363,6 +688,7 @@
   </div>
 </div>
 
+<!-- Layar Login -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <span class="brand-lockup">
@@ -405,10 +731,11 @@
   </div>
 </div>
 
+<!-- Dashboard Admin -->
 <div id="adminPanel">
   <div class="admin-header">
     <div class="container">
-      <div style="display:flex;align-items:center;gap:12px">
+      <div class="header-left">
         <span class="brand-lockup">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 100 100" fill="none">
@@ -421,14 +748,58 @@
         </span>
         <span class="admin-badge">● Admin Console</span>
       </div>
-      <div style="display:flex;gap:8px">
-        <button type="button" class="btn btn-danger btn-sm" id="adminLogout">Keluar</button>
+
+      <!-- Menu Pojok Kanan -->
+      <div class="header-menu-wrap" id="headerMenuWrap">
+        <button type="button" class="menu-trigger" id="menuTriggerBtn" aria-label="Menu Admin" aria-expanded="false" aria-haspopup="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+
+        <div class="admin-dropdown" id="adminDropdown" role="menu">
+          <div class="dropdown-label">Tampilan Tema</div>
+          <button type="button" class="dropdown-item active" data-theme-option="black" role="menuitem">
+            <span class="dropdown-item-left">
+              <span class="theme-swatch swatch-black"></span>
+              <span>Hitam Pekat</span>
+            </span>
+            <span class="theme-check">✓</span>
+          </button>
+          <button type="button" class="dropdown-item" data-theme-option="darkgray" role="menuitem">
+            <span class="dropdown-item-left">
+              <span class="theme-swatch swatch-darkgray"></span>
+              <span>Abu-abu Tua</span>
+            </span>
+            <span class="theme-check">✓</span>
+          </button>
+
+          <div class="dropdown-divider"></div>
+
+          <button type="button" class="dropdown-item" id="replayIntroBtn" role="menuitem">
+            <span class="dropdown-item-left">
+              <span>↻</span>
+              <span>Putar Intro Logo</span>
+            </span>
+          </button>
+
+          <div class="dropdown-divider"></div>
+
+          <button type="button" class="dropdown-item danger" id="adminLogout" role="menuitem">
+            <span class="dropdown-item-left">
+              <span>⎋</span>
+              <span>Keluar Admin Console</span>
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="container admin-content">
-    <h1 class="admin-title">Kelola Link APK & Produk</h1>
+    <h1 class="admin-title">Kelola Link APK &amp; Produk</h1>
     <p class="admin-sub">Perbarui tautan atau status tiap aplikasi (termasuk Kalkulator, FinoraTools Demo, dan FinoraWeb). Perubahan otomatis tersinkron ke halaman utama FINORATECH.</p>
 
     <div class="stats-row">
@@ -550,18 +921,92 @@ try {
   console.warn('Firebase error:', e.message);
 }
 
+/* Tema Hitam & Abu-abu Tua */
+const THEME_STORAGE_KEY = 'finora_admin_theme';
+function applyTheme(themeName, notify = false){
+  const validTheme = themeName === 'darkgray' ? 'darkgray' : 'black';
+  document.documentElement.setAttribute('data-theme', validTheme);
+  try { localStorage.setItem(THEME_STORAGE_KEY, validTheme); } catch {}
+  document.querySelectorAll('[data-theme-option]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.themeOption === validTheme);
+  });
+  if (notify) {
+    showToast(validTheme === 'darkgray' ? 'Tema diubah ke Abu-abu Tua' : 'Tema diubah ke Hitam Pekat');
+  }
+}
+applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'black', false);
+
+/* Menu Dropdown Pojok Kanan */
+const menuTriggerBtn = document.getElementById('menuTriggerBtn');
+const adminDropdown = document.getElementById('adminDropdown');
+const headerMenuWrap = document.getElementById('headerMenuWrap');
+
+function closeDropdown(){
+  adminDropdown?.classList.remove('open');
+  menuTriggerBtn?.setAttribute('aria-expanded', 'false');
+}
+function toggleDropdown(){
+  const isOpen = adminDropdown.classList.toggle('open');
+  menuTriggerBtn.setAttribute('aria-expanded', String(isOpen));
+}
+
+menuTriggerBtn?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  toggleDropdown();
+});
+
+document.addEventListener('click', (e) => {
+  if (headerMenuWrap && !headerMenuWrap.contains(e.target)) {
+    closeDropdown();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDropdown();
+});
+
+document.querySelectorAll('[data-theme-option]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyTheme(btn.dataset.themeOption, true);
+    closeDropdown();
+  });
+});
+
+/* Splash Intro */
 const entrySplash = document.getElementById('entrySplash');
+let splashTimer = null;
+
 function dismissSplash(){
   if (!entrySplash || entrySplash.classList.contains('hide')) return;
+  clearTimeout(splashTimer);
   entrySplash.classList.add('hide');
   entrySplash.setAttribute('aria-hidden', 'true');
   setTimeout(() => {
     entrySplash.style.display = 'none';
-  }, 680);
+    entrySplash.classList.remove('playing');
+  }, 920);
 }
+
+function playSplash(){
+  if (!entrySplash) return;
+  clearTimeout(splashTimer);
+  entrySplash.style.display = 'grid';
+  entrySplash.setAttribute('aria-hidden', 'false');
+  entrySplash.classList.remove('hide', 'playing');
+  void entrySplash.offsetWidth;
+  entrySplash.classList.add('playing');
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  splashTimer = setTimeout(dismissSplash, prefersReduced ? 550 : 3650);
+}
+
 document.getElementById('skipSplashBtn')?.addEventListener('click', dismissSplash);
+document.getElementById('replayIntroBtn')?.addEventListener('click', () => {
+  closeDropdown();
+  playSplash();
+});
+
 const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-setTimeout(dismissSplash, prefersReduced ? 450 : 2150);
+splashTimer = setTimeout(dismissSplash, prefersReduced ? 550 : 3650);
 
 const DEFAULT_PRODUCTS = [
   { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Catat arus kas, atur anggaran bulanan, dan pantau target tabungan dalam satu dasbor yang aman.', apk:'', type:'soon' },
@@ -1010,10 +1455,11 @@ document.getElementById('regSubmit').addEventListener('click', async () => {
 });
 
 document.getElementById('adminLogout').addEventListener('click', () => {
+  closeDropdown();
   sessionStorage.removeItem('finora_admin_user');
   adminPanel.classList.remove('show');
   loginScreen.style.display = 'grid';
-  showToast('Berhasil keluar.');
+  showToast('Berhasil keluar dari Admin Console.');
 });
 
 (async function init(){
