@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>FINORATECH — Admin Console</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0c10'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050507;
+    --bg-2:#0d0e12;
+    --surface:#111217;
+    --surface-hover:#171920;
+    --line:rgba(255,255,255,.11);
+    --text:#f5f6f8;
+    --muted:#969ca8;
+    --accent:#ffffff;
+    --accent-soft:#cbd5e1;
+    --btn-ink:#07080b;
+    --ease-silk:cubic-bezier(.19,1,.22,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    min-height:100vh;
+  }
+  .container{max-width:1060px;margin:0 auto;padding:0 22px}
+  .logo{
+    font-family:'Space Grotesk','Inter',sans-serif;
+    font-weight:700;
+    letter-spacing:.12em;
+    font-size:1.02rem;
+    text-decoration:none;
+    color:inherit;
+    text-transform:uppercase;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 22px;border-radius:999px;font-weight:600;font-size:.85rem;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;
+    transition:transform .25s var(--ease-silk),background .25s,border-color .25s;
+  }
+  .btn-primary{background:var(--accent);color:var(--btn-ink);border-color:var(--accent)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn-danger{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#ff8a8a;border-radius:10px}
+  .btn-danger:hover{background:rgba(239,68,68,.25)}
+  .btn-sm{padding:7px 14px;font-size:.78rem;border-radius:999px}
+  .muted{color:var(--muted)}
+
+  .login-screen{
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    padding:24px;
+  }
+  .login-card{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:32px;
+    max-width:420px;
+    width:100%;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  .login-card h2{font-size:1.35rem;margin:14px 0 6px}
+  .login-card p.muted{font-size:.85rem;margin-bottom:20px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+  .field input{
+    width:100%;padding:12px 14px;border-radius:10px;
+    border:1px solid var(--line);background:var(--bg);
+    color:var(--text);font-family:inherit;font-size:.9rem;
+  }
+  .field input:focus{outline:none;border-color:var(--accent)}
+  .actions{display:flex;gap:10px;margin-top:10px}
+  .actions .btn{flex:1}
+  .setup-link-wrap{margin-bottom:16px}
+  .setup-link{background:none;border:0;color:var(--text);font-size:.78rem;cursor:pointer;text-decoration:underline;font-family:inherit}
+  .err{color:#ff8a8a;font-size:.8rem;margin-top:6px;display:none}
+  .err.show{display:block}
+  .success{color:#4ade80;font-size:.8rem;margin-top:6px;display:none}
+  .success.show{display:block}
+
+  #adminPanel{display:none;padding-bottom:64px}
+  #adminPanel.show{display:block}
+  .admin-header{
+    position:sticky;top:0;background:var(--bg-2);
+    border-bottom:1px solid var(--line);z-index:10;
+  }
+  .admin-header .container{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;gap:12px;flex-wrap:wrap;
+  }
+  .admin-badge{
+    font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;
+    background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.3);
+  }
+  .admin-content{padding:32px 0}
+  .admin-title{font-size:1.6rem;margin-bottom:6px}
+  .admin-sub{color:var(--muted);font-size:.88rem;margin-bottom:24px}
+
+  .stats-row{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px;
+  }
+  .stat-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;
+  }
+  .stat-card small{display:block;font-size:.74rem;color:var(--muted);margin-bottom:4px}
+  .stat-card b{font-size:1.35rem;color:var(--text)}
+
+  .admin-table{
+    width:100%;border-collapse:collapse;background:var(--surface);
+    border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  }
+  .admin-table th,.admin-table td{
+    padding:14px 16px;text-align:left;font-size:.85rem;
+    border-bottom:1px solid var(--line);vertical-align:top;
+  }
+  .admin-table th{
+    background:var(--bg-2);font-size:.74rem;text-transform:uppercase;
+    letter-spacing:.08em;color:var(--muted);font-weight:700;
+  }
+  .admin-table tr:last-child td{border-bottom:0}
+  .admin-table td input{
+    width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);
+    background:var(--bg);color:var(--text);font-family:inherit;font-size:.83rem;
+  }
+  .prod-name{font-weight:600;display:flex;align-items:center;gap:8px}
+  .admin-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+  .admin-section-box{
+    margin-top:36px;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:22px;
+  }
+  .admin-section-head{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:12px;flex-wrap:wrap;margin-bottom:16px;
+  }
+  .msg-list{display:grid;gap:12px}
+  .msg-card{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .msg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .msg-sender{font-weight:700;font-size:.9rem}
+  .msg-meta{font-size:.75rem;color:var(--muted)}
+  .msg-subj{font-size:.82rem;color:var(--accent-soft);font-weight:600;margin-bottom:6px}
+  .msg-body{font-size:.85rem;color:var(--text);white-space:pre-line;margin-bottom:12px}
+  .msg-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+    background:#15803d;color:#fff;padding:12px 24px;border-radius:12px;
+    font-weight:600;font-size:.88rem;z-index:400;transition:transform .35s var(--ease-silk);
+    max-width:90vw;text-align:center;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast.err{background:#b91c1c}
+
+  @media(max-width:720px){
+    .stats-row{grid-template-columns:1fr}
+    .admin-table th:nth-child(2),.admin-table td:nth-child(2){display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <span class="logo">FINORATECH</span>
+    <h2 id="modalTitle">🔐 Login Admin</h2>
+    <p class="muted" id="modalDesc">Masuk untuk mengelola tautan APK produk dan pesan masuk pengunjung.</p>
+
+    <div class="setup-link-wrap" id="setupToggleWrap" style="display:none">
+      <button type="button" class="setup-link" id="toggleSetupMode">Buat akun admin pertama</button>
+    </div>
+
+    <div id="loginForm">
+      <div class="field"><label for="adminUser">Username</label><input type="text" id="adminUser" placeholder="Username" autocomplete="username"></div>
+      <div class="field"><label for="adminPass">Password</label><input type="password" id="adminPass" placeholder="Password" autocomplete="current-password"></div>
+      <div class="err" id="loginErr">Username atau password salah.</div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="loginSubmit" style="width:100%">Masuk</button>
+      </div>
+    </div>
+
+    <div id="registerForm" style="display:none">
+      <div class="field"><label for="regUser">Username</label><input type="text" id="regUser" placeholder="Username baru"></div>
+      <div class="field"><label for="regPass">Password</label><input type="password" id="regPass" placeholder="Password (min 6 karakter)"></div>
+      <div class="field"><label for="regPass2">Konfirmasi Password</label><input type="password" id="regPass2" placeholder="Ulangi password"></div>
+      <div class="err" id="regErr">Isi semua field dengan benar.</div>
+      <div class="success" id="regOk">Akun admin berhasil dibuat! Silakan login.</div>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="regCancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="regSubmit">Daftar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="adminPanel">
+  <div class="admin-header">
+    <div class="container">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="logo">FINORATECH</span>
+        <span class="admin-badge">● Admin Console</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn-danger btn-sm" id="adminLogout">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container admin-content">
+    <h1 class="admin-title">Kelola Link APK & Produk</h1>
+    <p class="admin-sub">Perbarui tautan unduhan APK atau status tiap aplikasi. Perubahan otomatis tersinkron ke halaman utama FINORATECH.</p>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <small>Total Produk Ekosistem</small>
+        <b id="statTotalProducts">7</b>
+      </div>
+      <div class="stat-card">
+        <small>APK / Link Aktif</small>
+        <b id="statActiveApk">0</b>
+      </div>
+      <div class="stat-card">
+        <small>Pesan Masuk Kontak</small>
+        <b id="statMessages">0</b>
+      </div>
+    </div>
+
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Produk</th>
+          <th>Ikon</th>
+          <th>Link / Tujuan</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="adminTableBody"></tbody>
+    </table>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn btn-primary" id="adminSaveAll">💾 Simpan Semua</button>
+      <button type="button" class="btn btn-ghost" id="adminReset">↺ Reset ke Default</button>
+    </div>
+
+    <div class="admin-section-box">
+      <div class="admin-section-head">
+        <div>
+          <h3 style="font-size:1.1rem;margin-bottom:4px">📩 Pesan Masuk Kontak</h3>
+          <p class="muted" style="font-size:.82rem">Pesan pengunjung dari formulir kontak halaman utama (<code>contact_messages</code>).</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="refreshMessagesBtn">🔄 Muat Ulang</button>
+      </div>
+      <div class="msg-list" id="adminMessagesList">
+        <p class="muted" style="font-size:.85rem">Memuat pesan masuk...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Berhasil!</div>
+
+<script type="module">
+const firebaseConfig = {
+  apiKey: "AIzaSyD11WprQilt0Ybur45wcR2J-UU0U6fygQQ",
+  authDomain: "finoratech-b9a6d.firebaseapp.com",
+  databaseURL: "https://finoratech-b9a6d-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "finoratech-b9a6d",
+  storageBucket: "finoratech-b9a6d.firebasestorage.app",
+  messagingSenderId: "986988173143",
+  appId: "1:986988173143:web:71c1bfcfe04827ba065012",
+  measurementId: "G-6GDDGB2NC9"
+};
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, set, get, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+let db = null;
+let firebaseReady = false;
+try {
+  const app = initializeApp(firebaseConfig);
+  db = getDatabase(app);
+  firebaseReady = true;
+} catch(e) {
+  console.warn('Firebase error:', e.message);
+}
+
+const DEFAULT_PRODUCTS = [
+  { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Catat arus kas, atur anggaran bulanan, dan pantau target tabungan dalam satu dasbor yang aman.', apk:'', type:'soon' },
+  { id:'catatan',  icon:'📒', name:'Catatan Pro',     desc:'Tulis ide, ringkasan kerja, dan daftar tugas harian dengan tampilan fokus yang bebas gangguan.', apk:'', type:'soon' },
+  { id:'shiftku',  icon:'📅', name:'ShiftKu',         desc:'Susun jadwal giliran kerja dan atur pembagian shift tim agar operasional tetap rapi tanpa bentrok.', apk:'', type:'soon' },
+  { id:'learn',    icon:'🎓', name:'FinoraLearn',     desc:'Belajar konsep praktis lewat latihan interaktif bertahap yang menyesuaikan ritme pemahamanmu.', apk:'#learn-demo', type:'demo' },
+  { id:'ai',       icon:'🤖', name:'FinoraAI',        desc:'Asisten tanya jawab cepat untuk membantu merangkum ide, menyusun langkah kerja, dan menjawab pertanyaan harian.', apk:'#demo', type:'demo' },
+  { id:'tools',    icon:'🛠️', name:'FinoraTools',     desc:'Kumpulan utilitas dan konverter praktis siap pakai untuk mempercepat pekerjaan digital sehari-hari.', apk:'', type:'soon' },
+  { id:'web',      icon:'🌐', name:'FinoraWeb',       desc:'Bangun halaman web yang ringan, responsif, dan siap tampil profesional untuk kebutuhan personal maupun usaha.', apk:'#contact', type:'link' }
+];
+
+const ADMIN_LIST_KEY = 'finora_admins';
+const PRODUCTS_KEY = 'products';
+const MESSAGES_KEY = 'contact_messages';
+let productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+
+let toastTimer;
+function showToast(msg, isErr=false){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.toggle('err', isErr);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function escapeAttr(s){ return String(s||'').replace(/"/g,'&quot;'); }
+function escapeHtml(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function updateStats(){
+  const totalEl = document.getElementById('statTotalProducts');
+  const activeEl = document.getElementById('statActiveApk');
+  if (totalEl) totalEl.textContent = String(productsCache.length);
+  if (activeEl) {
+    const activeCount = productsCache.filter(p => (p.type === 'apk' && p.apk) || p.type === 'link').length;
+    activeEl.textContent = String(activeCount);
+  }
+}
+
+async function getAdminList(){
+  if (!firebaseReady) return {};
+  try {
+    const snap = await get(ref(db, ADMIN_LIST_KEY));
+    return snap.exists() ? snap.val() : {};
+  } catch(e){ return {}; }
+}
+async function saveAdminList(list){
+  await set(ref(db, ADMIN_LIST_KEY), list);
+}
+async function hashPassword(pw){
+  const enc = new TextEncoder().encode(pw);
+  const buf = await crypto.subtle.digest('SHA-256', enc);
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function loadProducts(){
+  if (!firebaseReady) { renderAdminTable(); return; }
+  try {
+    const snap = await get(ref(db, PRODUCTS_KEY));
+    if (snap.exists()) {
+      productsCache = snap.val();
+    } else {
+      await set(ref(db, PRODUCTS_KEY), DEFAULT_PRODUCTS);
+    }
+  } catch(e) {}
+  renderAdminTable();
+}
+
+function renderAdminTable(){
+  const body = document.getElementById('adminTableBody');
+  body.innerHTML = productsCache.map((p, i) => `
+    <tr>
+      <td><span class="prod-name">${p.icon} ${p.name}</span></td>
+      <td style="font-size:1.4rem">${p.icon}</td>
+      <td>
+        <input type="text" class="apk-input" data-idx="${i}" value="${escapeAttr(p.apk)}" placeholder="https://... (kosongkan jika belum ada)">
+        <small class="muted" style="font-size:.72rem;display:block;margin-top:4px">Tipe: ${p.type}</small>
+      </td>
+      <td>
+        <div class="admin-actions">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'apk')">APK</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'soon')">Soon</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'demo')">Demo</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'link')">Link</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+  updateStats();
+}
+
+window.setType = function(idx, type){
+  productsCache[idx].type = type;
+  if (type === 'soon') productsCache[idx].apk = '';
+  renderAdminTable();
+  showToast('Tipe diubah ke: ' + type);
+};
+
+document.getElementById('adminSaveAll').addEventListener('click', async () => {
+  if (!firebaseReady) { showToast('Firebase belum siap!', true); return; }
+  document.querySelectorAll('.apk-input').forEach(inp => {
+    const idx = parseInt(inp.dataset.idx);
+    productsCache[idx].apk = inp.value.trim();
+  });
+  try {
+    await set(ref(db, PRODUCTS_KEY), productsCache);
+    updateStats();
+    showToast('Perubahan tersimpan ke situs utama!');
+  } catch(e) {
+    showToast('Gagal menyimpan: ' + e.message, true);
+  }
+});
+
+document.getElementById('adminReset').addEventListener('click', async () => {
+  if (!confirm('Reset semua produk ke default?')) return;
+  productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  try {
+    await set(ref(db, PRODUCTS_KEY), productsCache);
+    renderAdminTable();
+    showToast('Data produk direset ke default.');
+  } catch(e) {
+    showToast('Gagal reset: ' + e.message, true);
+  }
+});
+
+async function loadAdminMessages(){
+  const container = document.getElementById('adminMessagesList');
+  const msgStat = document.getElementById('statMessages');
+  if (!firebaseReady) { container.innerHTML = `<p class="muted">Firebase belum siap.</p>`; return; }
+  container.innerHTML = `<p class="muted" style="font-size:.85rem">Memuat pesan masuk...</p>`;
+  try {
+    const snap = await get(ref(db, MESSAGES_KEY));
+    if (!snap.exists()) {
+      if (msgStat) msgStat.textContent = '0';
+      container.innerHTML = `<p class="muted" style="font-size:.85rem">Belum ada pesan masuk.</p>`;
+      return;
+    }
+    const items = Object.entries(snap.val())
+      .map(([id, val]) => ({ id, ...(val || {}) }))
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+
+    if (msgStat) msgStat.textContent = String(items.length);
+
+    container.innerHTML = items.map(item => {
+      const timeLabel = item.createdAt ? new Date(item.createdAt).toLocaleString('id-ID') : 'Tanpa waktu';
+      return `
+        <div class="msg-card">
+          <div class="msg-top">
+            <div>
+              <div class="msg-sender">${escapeHtml(item.name || 'Tanpa Nama')}</div>
+              <div class="msg-meta">${escapeHtml(item.email || '-')}</div>
+            </div>
+            <div class="msg-meta">${escapeHtml(timeLabel)}</div>
+          </div>
+          <div class="msg-subj">Subjek: ${escapeHtml(item.subject || '-')}</div>
+          <div class="msg-body">${escapeHtml(item.message || '')}</div>
+          <div class="msg-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyContactEmail('${escapeAttr(item.email || '')}')">📋 Salin Email</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteContactMessage('${escapeAttr(item.id)}')">🗑 Hapus</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  } catch (e) {
+    container.innerHTML = `<p class="err show">Gagal memuat pesan: ${escapeHtml(e.message)}</p>`;
+  }
+}
+
+window.copyContactEmail = async function(email){
+  if (!email) return;
+  try {
+    await navigator.clipboard.writeText(email);
+    showToast('Email disalin: ' + email);
+  } catch (e) {
+    showToast('Gagal menyalin email.', true);
+  }
+};
+
+window.deleteContactMessage = async function(msgId){
+  if (!msgId || !firebaseReady) return;
+  if (!confirm('Hapus pesan ini secara permanen?')) return;
+  try {
+    await remove(ref(db, `${MESSAGES_KEY}/${msgId}`));
+    showToast('Pesan dihapus.');
+    loadAdminMessages();
+  } catch (e) {
+    showToast('Gagal menghapus pesan: ' + e.message, true);
+  }
+};
+
+document.getElementById('refreshMessagesBtn').addEventListener('click', loadAdminMessages);
+
+const loginScreen = document.getElementById('loginScreen');
+const adminPanel = document.getElementById('adminPanel');
+const setupToggleWrap = document.getElementById('setupToggleWrap');
+const toggleSetupModeBtn = document.getElementById('toggleSetupMode');
+const loginFormDiv = document.getElementById('loginForm');
+const registerFormDiv = document.getElementById('registerForm');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+
+function openDashboard(){
+  loginScreen.style.display = 'none';
+  adminPanel.classList.add('show');
+  loadProducts();
+  loadAdminMessages();
+}
+
+function setModalMode(mode){
+  if (mode === 'register'){
+    loginFormDiv.style.display = 'none';
+    registerFormDiv.style.display = 'block';
+    modalTitle.textContent = '✨ Buat Akun Admin';
+    modalDesc.textContent = 'Daftarkan akun admin pertama untuk mengelola produk.';
+    toggleSetupModeBtn.textContent = 'Kembali ke form login';
+  } else {
+    loginFormDiv.style.display = 'block';
+    registerFormDiv.style.display = 'none';
+    modalTitle.textContent = '🔐 Login Admin';
+    modalDesc.textContent = 'Masuk untuk mengelola tautan APK produk dan pesan masuk pengunjung.';
+    toggleSetupModeBtn.textContent = 'Buat akun admin pertama';
+  }
+}
+
+toggleSetupModeBtn.addEventListener('click', () => {
+  const isReg = registerFormDiv.style.display !== 'none';
+  setModalMode(isReg ? 'login' : 'register');
+});
+document.getElementById('regCancel').addEventListener('click', () => setModalMode('login'));
+
+document.getElementById('loginSubmit').addEventListener('click', async () => {
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value;
+  const err = document.getElementById('loginErr');
+  err.classList.remove('show');
+  if (!u || !p) { err.textContent = 'Isi username dan password.'; err.classList.add('show'); return; }
+  const admins = await getAdminList();
+  const hash = await hashPassword(p);
+  if (admins[u] && admins[u] === hash){
+    sessionStorage.setItem('finora_admin_user', u);
+    openDashboard();
+    showToast('Selamat datang, ' + u + '!');
+  } else {
+    err.textContent = 'Username atau password salah.';
+    err.classList.add('show');
+  }
+});
+
+document.getElementById('regSubmit').addEventListener('click', async () => {
+  const u = document.getElementById('regUser').value.trim();
+  const p = document.getElementById('regPass').value;
+  const p2 = document.getElementById('regPass2').value;
+  const err = document.getElementById('regErr');
+  const ok = document.getElementById('regOk');
+  err.classList.remove('show'); ok.classList.remove('show');
+
+  if (!u || u.length < 3) { err.textContent='Username minimal 3 karakter.'; err.classList.add('show'); return; }
+  if (!/^[a-zA-Z0-9_]+$/.test(u)) { err.textContent='Username hanya huruf, angka, underscore.'; err.classList.add('show'); return; }
+  if (!p || p.length < 6) { err.textContent='Password minimal 6 karakter.'; err.classList.add('show'); return; }
+  if (p !== p2) { err.textContent='Konfirmasi password tidak cocok.'; err.classList.add('show'); return; }
+
+  const admins = await getAdminList();
+  if (admins[u]) { err.textContent='Username sudah terdaftar.'; err.classList.add('show'); return; }
+
+  admins[u] = await hashPassword(p);
+  try {
+    await saveAdminList(admins);
+    ok.classList.add('show');
+    setTimeout(() => {
+      setModalMode('login');
+      document.getElementById('adminUser').value = u;
+    }, 1000);
+  } catch(e) {
+    err.textContent='Gagal menyimpan: ' + e.message;
+    err.classList.add('show');
+  }
+});
+
+document.getElementById('adminLogout').addEventListener('click', () => {
+  sessionStorage.removeItem('finora_admin_user');
+  adminPanel.classList.remove('show');
+  loginScreen.style.display = 'grid';
+  showToast('Berhasil keluar.');
+});
+
+(async function init(){
+  if (sessionStorage.getItem('finora_admin_user')) {
+    openDashboard();
+    return;
+  }
+  const admins = await getAdminList();
+  const hasAdmins = admins && Object.keys(admins).length > 0;
+  setupToggleWrap.style.display = hasAdmins ? 'none' : 'block';
+})();
+</script>
+</body>
+</html>
