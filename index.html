@@ -1,56 +1,116 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="black">
+<html lang="id" data-theme="cyberblue">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>FINORATECH — Admin Console</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,8 88,24 82,66 50,92 18,66 12,24' fill='%23050507' stroke='%23ffffff' stroke-width='4'/><polygon points='50,24 68,46 50,68 32,46' fill='%23ffffff'/><rect x='45' y='72' width='10' height='8' fill='%23ffffff'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'><rect width='120' height='100' rx='22' fill='%23050a14'/><path d='M16 74C38 86 86 78 108 42' stroke='%2338bdf8' stroke-width='4' fill='none'/><path d='M24 58C28 32 56 18 82 24C91 26 99 33 106 38C98 41 92 43 88 47C90 56 83 65 72 67C63 69 55 64 50 57C42 61 34 67 29 76C24 72 22 65 24 58Z' fill='%231d7dfa' stroke='%237dd3fc' stroke-width='2'/><circle cx='80' cy='35' r='4.5' fill='%23040812' stroke='%2338bdf8' stroke-width='2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root,
+  [data-theme="cyberblue"]{
+    --bg:#040812;
+    --bg-veil:rgba(4,8,18,.82);
+    --bg-2:rgba(9,16,32,.88);
+    --surface:rgba(12,21,42,.82);
+    --surface-solid:#0c152a;
+    --surface-hover:#132242;
+    --line:rgba(56,189,248,.16);
+    --line-strong:rgba(56,189,248,.38);
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --accent:#1d7dfa;
+    --accent-bright:#38bdf8;
+    --accent-soft:#bae6fd;
+    --accent-glow:rgba(29,125,250,.32);
+    --btn-ink:#ffffff;
+    --watermark-opacity:.14;
+    --ease-silk:cubic-bezier(.19,1,.22,1);
+    --ease-mech:cubic-bezier(.22,1,.36,1);
+  }
   [data-theme="black"]{
     --bg:#050507;
-    --bg-veil:rgba(5,5,7,.76);
-    --bg-2:rgba(13,14,18,.84);
-    --surface:rgba(17,18,23,.76);
+    --bg-veil:rgba(5,5,7,.82);
+    --bg-2:rgba(13,14,18,.88);
+    --surface:rgba(17,18,23,.82);
     --surface-solid:#111217;
-    --surface-hover:#171920;
-    --line:rgba(255,255,255,.11);
-    --line-strong:rgba(255,255,255,.24);
+    --surface-hover:#191b23;
+    --line:rgba(255,255,255,.12);
+    --line-strong:rgba(255,255,255,.28);
     --text:#f5f6f8;
     --muted:#969ca8;
     --accent:#ffffff;
+    --accent-bright:#e2e8f0;
     --accent-soft:#cbd5e1;
+    --accent-glow:rgba(255,255,255,.18);
     --btn-ink:#07080b;
-    --watermark-opacity:.13;
-    --ease-silk:cubic-bezier(.19,1,.22,1);
-    --ease-mech:cubic-bezier(.22,1,.36,1);
+    --watermark-opacity:.12;
   }
   [data-theme="darkgray"]{
     --bg:#1c1f26;
-    --bg-veil:rgba(28,31,38,.78);
-    --bg-2:rgba(36,40,49,.86);
-    --surface:rgba(43,48,59,.78);
+    --bg-veil:rgba(28,31,38,.82);
+    --bg-2:rgba(36,40,49,.88);
+    --surface:rgba(43,48,59,.82);
     --surface-solid:#2b303b;
     --surface-hover:#343a47;
     --line:rgba(255,255,255,.15);
-    --line-strong:rgba(255,255,255,.3);
+    --line-strong:rgba(255,255,255,.32);
     --text:#f8fafc;
     --muted:#b4bcc8;
-    --accent:#ffffff;
+    --accent:#60a5fa;
+    --accent-bright:#93c5fd;
     --accent-soft:#e2e8f0;
-    --btn-ink:#14171d;
-    --watermark-opacity:.16;
-    --ease-silk:cubic-bezier(.19,1,.22,1);
-    --ease-mech:cubic-bezier(.22,1,.36,1);
+    --accent-glow:rgba(96,165,250,.24);
+    --btn-ink:#0b1120;
+    --watermark-opacity:.14;
+  }
+  [data-theme="emerald"]{
+    --bg:#040d0a;
+    --bg-veil:rgba(4,13,10,.82);
+    --bg-2:rgba(8,22,17,.88);
+    --surface:rgba(11,29,23,.82);
+    --surface-solid:#0b1d17;
+    --surface-hover:#112b22;
+    --line:rgba(16,185,129,.18);
+    --line-strong:rgba(52,211,153,.38);
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --accent:#10b981;
+    --accent-bright:#34d399;
+    --accent-soft:#a7f3d0;
+    --accent-glow:rgba(16,185,129,.28);
+    --btn-ink:#03150e;
+    --watermark-opacity:.13;
+  }
+  [data-theme="violet"]{
+    --bg:#090514;
+    --bg-veil:rgba(9,5,20,.82);
+    --bg-2:rgba(17,11,36,.88);
+    --surface:rgba(23,15,48,.82);
+    --surface-solid:#170f30;
+    --surface-hover:#221647;
+    --line:rgba(139,92,246,.2);
+    --line-strong:rgba(167,139,250,.4);
+    --text:#f8fafc;
+    --muted:#a1a1aa;
+    --accent:#8b5cf6;
+    --accent-bright:#a78bfa;
+    --accent-soft:#ddd6fe;
+    --accent-glow:rgba(139,92,246,.3);
+    --btn-ink:#ffffff;
+    --watermark-opacity:.13;
   }
 
-  *{margin:0;padding:0;box-sizing:border-box}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
   body{
     font-family:'Inter',system-ui,sans-serif;
     background:var(--bg);
+    background-image:
+      radial-gradient(circle at 80% 10%, var(--accent-glow) 0%, transparent 45%),
+      radial-gradient(circle at 12% 88%, rgba(56,189,248,.08) 0%, transparent 42%);
     color:var(--text);
     line-height:1.6;
     min-height:100vh;
@@ -58,7 +118,7 @@
     transition:background .35s var(--ease-silk), color .35s var(--ease-silk);
   }
 
-  /* Background Hitam Transparan + Logo Berlian-Perisai di Tengah */
+  /* Background Transparan + Watermark Lumba-Lumba Sibernetik */
   .bg-watermark{
     position:fixed;
     inset:0;
@@ -67,16 +127,14 @@
     display:grid;
     place-items:center;
     overflow:hidden;
-    background:
-      radial-gradient(circle at 50% 48%, rgba(255,255,255,.045), transparent 62%),
-      var(--bg-veil);
+    background:var(--bg-veil);
     transition:background .35s var(--ease-silk);
   }
   .bg-watermark svg{
-    width:min(440px, 78vw);
-    height:min(440px, 78vw);
+    width:min(460px, 82vw);
+    height:auto;
     opacity:var(--watermark-opacity);
-    filter:drop-shadow(0 24px 60px rgba(0,0,0,.65));
+    filter:drop-shadow(0 20px 50px var(--accent-glow));
     transition:opacity .35s var(--ease-silk);
   }
 
@@ -85,9 +143,9 @@
     z-index:1;
   }
 
-  .container{max-width:1060px;margin:0 auto;padding:0 22px}
+  .container{max-width:1100px;margin:0 auto;padding:0 18px}
 
-  /* Brand & Custom Logo */
+  /* Brand & Custom Dolphin Logo */
   .brand-lockup{
     display:inline-flex;
     align-items:center;
@@ -98,11 +156,12 @@
     min-width:0;
   }
   .brand-mark{
-    width:32px;
-    height:32px;
+    width:42px;
+    height:34px;
     flex-shrink:0;
     display:grid;
     place-items:center;
+    filter:drop-shadow(0 0 10px var(--accent-glow));
   }
   .brand-mark svg{
     width:100%;
@@ -112,13 +171,13 @@
   .logo-text{
     font-family:'Space Grotesk','Inter',sans-serif;
     font-weight:700;
-    letter-spacing:.14em;
-    font-size:.95rem;
+    letter-spacing:.12em;
+    font-size:.94rem;
     text-transform:uppercase;
     white-space:nowrap;
   }
 
-  /* Intro Splash: Transformers Mechanical Glide & Smooth Lock */
+  /* Intro Splash: Cybernetic Dolphin */
   .entry-splash{
     position:fixed;
     inset:0;
@@ -127,9 +186,9 @@
     place-items:center;
     padding:24px;
     background:
-      radial-gradient(circle at 50% 44%, rgba(255,255,255,.07), transparent 60%),
-      #050507;
-    transition:opacity .9s var(--ease-mech), visibility .9s var(--ease-mech);
+      radial-gradient(circle at 50% 42%, rgba(29,125,250,.22), transparent 60%),
+      #040812;
+    transition:opacity .7s var(--ease-mech), visibility .7s var(--ease-mech);
   }
   .entry-splash.hide{
     opacity:0;
@@ -146,143 +205,104 @@
   }
   .splash-emblem-wrap{
     position:relative;
-    width:148px;
-    height:148px;
-    margin:0 auto 24px;
+    width:196px;
+    height:150px;
+    margin:0 auto 16px;
     display:grid;
     place-items:center;
   }
   .impact-ring{
     position:absolute;
-    inset:8px;
+    inset:12px;
     border-radius:50%;
-    border:1px solid rgba(255,255,255,.42);
+    border:1.5px solid rgba(56,189,248,.48);
     opacity:0;
     transform:scale(.6);
   }
   .entry-splash.playing .impact-ring{
-    animation:impactWaveSlow 1.45s var(--ease-mech) 1.55s forwards;
+    animation:impactWaveSlow 1.3s var(--ease-mech) .75s forwards;
   }
   .splash-emblem{
-    width:132px;
-    height:132px;
+    width:184px;
+    height:140px;
     overflow:visible;
+    filter:drop-shadow(0 0 26px rgba(29,125,250,.6));
   }
   .entry-splash.playing .splash-emblem{
-    animation:armorSettleSlow .95s var(--ease-mech) 1.48s both;
+    animation:dolphinGlideIn 1s var(--ease-mech) .1s both;
   }
-  .tf-part{opacity:0}
-  .entry-splash.playing .tf-top{
-    animation:glideTopSlow 1.25s var(--ease-mech) .2s forwards;
+  @keyframes dolphinGlideIn{
+    0%{opacity:0;transform:translateY(16px) scale(.86)}
+    100%{opacity:1;transform:translateY(0) scale(1)}
   }
-  .entry-splash.playing .tf-left{
-    animation:glideLeftSlow 1.25s var(--ease-mech) .48s forwards;
+  @keyframes impactWaveSlow{
+    0%{opacity:.65;transform:scale(.7)}
+    100%{opacity:0;transform:scale(1.45)}
   }
-  .entry-splash.playing .tf-right{
-    animation:glideRightSlow 1.25s var(--ease-mech) .48s forwards;
-  }
-  .entry-splash.playing .tf-core{
-    animation:glideCoreSlow 1.2s var(--ease-mech) .82s forwards;
-  }
-  .entry-splash.playing .tf-shield{
-    animation:glideBottomSlow 1.25s var(--ease-mech) 1.08s forwards;
-  }
-
   .splash-caption-wrap{
     display:flex;
     flex-direction:column;
     align-items:center;
     opacity:0;
-    transform:translateY(14px);
+    transform:translateY(12px);
   }
   .entry-splash.playing .splash-caption-wrap{
-    animation:captionRevealSlow 1.15s var(--ease-mech) 1.45s forwards;
+    animation:captionRevealSlow .85s var(--ease-mech) .45s forwards;
   }
   .splash-title{
     font-family:'Space Grotesk','Inter',sans-serif;
-    font-size:clamp(1.4rem,4vw,2.25rem);
+    font-size:clamp(1.45rem,4vw,2.25rem);
     font-weight:700;
     letter-spacing:.18em;
     line-height:1.2;
     text-transform:uppercase;
-    color:#f5f6f8;
+    color:#f8fafc;
   }
   .splash-cmd-title{
-    margin-top:10px;
+    margin-top:8px;
     font-family:'Chakra Petch','Space Grotesk',sans-serif;
-    font-size:clamp(.98rem,2.6vw,1.52rem);
+    font-size:clamp(.95rem,2.5vw,1.45rem);
     font-weight:700;
-    letter-spacing:.28em;
+    letter-spacing:.26em;
     line-height:1.25;
     text-transform:uppercase;
-    color:#ffffff;
-    text-shadow:0 0 24px rgba(255,255,255,.16);
+    color:#38bdf8;
+    text-shadow:0 0 22px rgba(56,189,248,.35);
   }
   .splash-rule{
     width:0;
     height:1px;
-    margin:20px auto 18px;
-    background:linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+    margin:16px auto 14px;
+    background:linear-gradient(90deg, transparent, rgba(56,189,248,.55), transparent);
   }
   .entry-splash.playing .splash-rule{
-    animation:expandRuleSlow 1.25s var(--ease-mech) 1.65s forwards;
+    animation:expandRuleSlow .9s var(--ease-mech) .65s forwards;
   }
-  .splash-actions{
-    opacity:0;
-  }
+  .splash-actions{opacity:0}
   .entry-splash.playing .splash-actions{
-    animation:captionRevealSlow .9s var(--ease-mech) 1.95s forwards;
+    animation:captionRevealSlow .75s var(--ease-mech) .8s forwards;
   }
   .splash-skip{
-    background:none;
-    border:1px solid rgba(255,255,255,.16);
-    color:#a1a8b5;
+    background:rgba(12,21,42,.75);
+    border:1px solid rgba(56,189,248,.35);
+    color:#cbd5e1;
     border-radius:999px;
-    padding:7px 18px;
+    padding:8px 20px;
     font-family:inherit;
-    font-size:.72rem;
+    font-size:.74rem;
     font-weight:600;
     letter-spacing:.12em;
     text-transform:uppercase;
     cursor:pointer;
-    transition:color .25s,border-color .25s,background .25s;
+    transition:all .25s;
   }
   .splash-skip:hover{
     color:#fff;
-    border-color:#fff;
-    background:#111217;
-  }
-
-  @keyframes glideTopSlow{
-    0%{opacity:0;transform:translateY(-28px)}
-    100%{opacity:1;transform:translateY(0)}
-  }
-  @keyframes glideLeftSlow{
-    0%{opacity:0;transform:translate(-28px, -6px)}
-    100%{opacity:1;transform:translate(0, 0)}
-  }
-  @keyframes glideRightSlow{
-    0%{opacity:0;transform:translate(28px, -6px)}
-    100%{opacity:1;transform:translate(0, 0)}
-  }
-  @keyframes glideCoreSlow{
-    0%{opacity:0;transform:scale(.78)}
-    100%{opacity:1;transform:scale(1)}
-  }
-  @keyframes glideBottomSlow{
-    0%{opacity:0;transform:translateY(28px)}
-    100%{opacity:1;transform:translateY(0)}
-  }
-  @keyframes armorSettleSlow{
-    0%{transform:scale(1.025)}
-    100%{transform:scale(1)}
-  }
-  @keyframes impactWaveSlow{
-    0%{opacity:.55;transform:scale(.7)}
-    100%{opacity:0;transform:scale(1.45)}
+    border-color:#38bdf8;
+    background:#132242;
   }
   @keyframes captionRevealSlow{
-    0%{opacity:0;transform:translateY(14px)}
+    0%{opacity:0;transform:translateY(12px)}
     100%{opacity:1;transform:translateY(0)}
   }
   @keyframes expandRuleSlow{
@@ -290,87 +310,233 @@
     100%{width:min(380px,82vw);opacity:1}
   }
 
+  /* Buttons & Inputs */
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:11px 22px;border-radius:999px;font-weight:600;font-size:.85rem;
+    padding:10px 18px;border-radius:12px;font-weight:600;font-size:.84rem;
     text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;
-    transition:transform .25s var(--ease-silk),background .25s,border-color .25s;
+    transition:transform .2s var(--ease-silk),background .2s,border-color .2s,box-shadow .2s;
   }
-  .btn-primary{background:var(--accent);color:var(--btn-ink);border-color:var(--accent)}
-  .btn-primary:hover{transform:translateY(-2px)}
-  .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
-  .btn-ghost:hover{border-color:var(--accent)}
+  .btn-primary{
+    background:var(--accent);
+    color:var(--btn-ink);
+    border-color:var(--accent);
+    box-shadow:0 4px 16px var(--accent-glow);
+  }
+  .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.08)}
+  .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent-bright);background:var(--surface-hover)}
   .btn-danger{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#ff8a8a;border-radius:10px}
-  .btn-danger:hover{background:rgba(239,68,68,.25)}
-  .btn-sm{padding:7px 14px;font-size:.78rem;border-radius:999px}
+  .btn-danger:hover{background:rgba(239,68,68,.26)}
+  .btn-sm{padding:6px 12px;font-size:.76rem;border-radius:9px}
   .muted{color:var(--muted)}
 
+  /* Login Screen */
   .login-screen{
     min-height:100vh;
     display:grid;
     place-items:center;
-    padding:24px;
+    padding:20px;
   }
   .login-card{
     background:var(--bg-2);
-    backdrop-filter:blur(14px);
-    -webkit-backdrop-filter:blur(14px);
-    border:1px solid var(--line);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border:1px solid var(--line-strong);
     border-radius:22px;
-    padding:32px;
-    max-width:420px;
+    padding:28px;
+    max-width:430px;
     width:100%;
-    box-shadow:0 30px 80px rgba(0,0,0,.6);
+    box-shadow:0 28px 72px rgba(0,0,0,.65), 0 0 32px var(--accent-glow);
   }
-  .login-card h2{font-size:1.35rem;margin:16px 0 6px}
-  .login-card p.muted{font-size:.85rem;margin-bottom:20px}
-  .field{margin-bottom:14px}
-  .field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px;font-weight:600}
-  .field input,.field textarea{
-    width:100%;padding:12px 14px;border-radius:10px;
-    border:1px solid var(--line);background:rgba(5,5,7,.65);
-    color:var(--text);font-family:inherit;font-size:.9rem;
-  }
-  [data-theme="darkgray"] .field input,
-  [data-theme="darkgray"] .field textarea{
-    background:rgba(22,25,31,.72);
+  .login-card h2{font-size:1.3rem;margin:14px 0 6px}
+  .login-card p.muted{font-size:.84rem;margin-bottom:16px}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:5px;font-weight:600}
+  .field input,.field textarea,.field select{
+    width:100%;padding:11px 13px;border-radius:10px;
+    border:1px solid var(--line);background:rgba(4,8,18,.68);
+    color:var(--text);font-family:inherit;font-size:.88rem;
   }
   .field textarea{
-    min-height:220px;
+    min-height:200px;
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:.8rem;
+    font-size:.78rem;
     line-height:1.5;
     resize:vertical;
   }
-  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent-bright)}
   .actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
   .actions .btn{flex:1}
-  .setup-link-wrap{margin-bottom:16px}
-  .setup-link{background:none;border:0;color:var(--text);font-size:.78rem;cursor:pointer;text-decoration:underline;font-family:inherit}
+  .setup-link-wrap{margin-bottom:14px}
+  .setup-link{background:none;border:0;color:var(--accent-bright);font-size:.8rem;cursor:pointer;text-decoration:underline;font-family:inherit}
   .err{color:#ff8a8a;font-size:.8rem;margin-top:6px;display:none}
   .err.show{display:block}
   .success{color:#4ade80;font-size:.8rem;margin-top:6px;display:none}
   .success.show{display:block}
 
-  /* Header + Pojok Kanan Dropdown Menu */
+  /* Slide-Out Drawer (Tombol Strip 3 Kiri) */
+  .drawer-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:80;
+    background:rgba(2,5,12,.72);
+    backdrop-filter:blur(5px);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .28s var(--ease-silk), visibility .28s;
+  }
+  .drawer-backdrop.open{
+    opacity:1;
+    visibility:visible;
+  }
+  .admin-drawer{
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:280px;
+    max-width:84vw;
+    z-index:90;
+    background:var(--surface-solid);
+    border-right:1px solid var(--line-strong);
+    box-shadow:24px 0 60px rgba(0,0,0,.72);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:18px 16px calc(20px + env(safe-area-inset-bottom));
+    transform:translateX(-102%);
+    transition:transform .32s var(--ease-silk);
+    overflow-y:auto;
+  }
+  .admin-drawer.open{
+    transform:translateX(0);
+  }
+  .drawer-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:14px;
+  }
+  .drawer-close{
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.04);
+    color:var(--text);
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+  }
+  .drawer-user-card{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:10px 12px;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:.8rem;
+  }
+  .drawer-section-label{
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding:6px 8px 4px;
+  }
+  .drawer-nav{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    margin-bottom:14px;
+  }
+  .drawer-link{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 12px;
+    border-radius:11px;
+    border:1px solid transparent;
+    background:transparent;
+    color:var(--text);
+    font-family:inherit;
+    font-size:.84rem;
+    font-weight:600;
+    text-align:left;
+    cursor:pointer;
+    transition:all .18s;
+  }
+  .drawer-link:hover, .drawer-link.active{
+    background:var(--surface-hover);
+    border-color:var(--line-strong);
+  }
+  .drawer-link-left{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .theme-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:5px;
+    margin-bottom:14px;
+  }
+  .theme-btn{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:9px 11px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.02);
+    color:var(--text);
+    font-family:inherit;
+    font-size:.8rem;
+    font-weight:500;
+    cursor:pointer;
+    transition:all .18s;
+  }
+  .theme-btn:hover{background:var(--surface-hover)}
+  .theme-btn.active{
+    border-color:var(--accent-bright);
+    background:var(--surface-hover);
+    font-weight:700;
+  }
+  .theme-swatch{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.4);
+    flex-shrink:0;
+  }
+
+  /* Sticky Top Header */
   #adminPanel{display:none;padding-bottom:64px}
   #adminPanel.show{display:block}
   .admin-header{
     position:sticky;
     top:0;
     background:var(--bg-2);
-    backdrop-filter:blur(14px);
-    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
     border-bottom:1px solid var(--line);
-    z-index:30;
+    z-index:40;
   }
   .admin-header .container{
     display:flex;
     align-items:center;
     justify-content:space-between;
     height:64px;
-    gap:10px;
-    flex-wrap:nowrap;
+    gap:8px;
   }
   .header-left{
     display:flex;
@@ -378,131 +544,109 @@
     gap:10px;
     min-width:0;
   }
-  .admin-badge{
-    font-size:.68rem;
-    font-weight:700;
-    padding:4px 10px;
-    border-radius:999px;
-    background:rgba(34,197,94,.15);
-    color:#4ade80;
-    border:1px solid rgba(34,197,94,.3);
-    white-space:nowrap;
-  }
-
-  .header-menu-wrap{
-    position:relative;
-    flex-shrink:0;
-  }
-  .menu-trigger{
+  .icon-trigger{
     width:40px;
     height:40px;
     border-radius:12px;
     border:1px solid var(--line);
     background:var(--surface);
     color:var(--text);
-    display:grid;
-    place-items:center;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
     cursor:pointer;
-    transition:border-color .25s, background .25s, transform .2s var(--ease-silk);
+    flex-shrink:0;
+    transition:border-color .2s, background .2s, transform .15s;
   }
-  .menu-trigger:hover,
-  .menu-trigger[aria-expanded="true"]{
-    border-color:var(--accent);
+  .icon-trigger:hover{
+    border-color:var(--accent-bright);
     background:var(--surface-hover);
   }
-  .menu-trigger:active{transform:scale(.95)}
-
-  .admin-dropdown{
-    position:absolute;
-    top:calc(100% + 10px);
-    right:0;
-    width:238px;
-    background:var(--surface-solid);
-    border:1px solid var(--line-strong);
-    border-radius:16px;
-    padding:8px;
-    box-shadow:0 22px 54px rgba(0,0,0,.68);
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(-8px) scale(.97);
-    transform-origin:top right;
-    transition:opacity .22s var(--ease-silk), transform .22s var(--ease-silk), visibility .22s;
-    z-index:50;
-  }
-  .admin-dropdown.open{
-    opacity:1;
-    visibility:visible;
-    transform:translateY(0) scale(1);
-  }
-  .dropdown-label{
-    font-size:.68rem;
+  .icon-trigger:active{transform:scale(.95)}
+  .home-btn{
+    width:auto;
+    padding:0 12px;
+    font-size:.78rem;
     font-weight:700;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--muted);
-    padding:6px 10px 4px;
+    border-color:var(--line-strong);
+    color:var(--accent-bright);
   }
-  .dropdown-item{
-    width:100%;
+  .admin-badge{
+    font-size:.66rem;
+    font-weight:700;
+    padding:4px 9px;
+    border-radius:999px;
+    background:rgba(34,197,94,.15);
+    color:#4ade80;
+    border:1px solid rgba(34,197,94,.3);
+    white-space:nowrap;
+  }
+  .admin-badge.demo{
+    background:rgba(245,158,11,.16);
+    color:#fbbf24;
+    border-color:rgba(245,158,11,.35);
+  }
+  .header-right{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+  }
+
+  /* Hero Banner with Clear Cybernetic Dolphin */
+  .hero-banner{
+    margin-top:20px;
+    margin-bottom:22px;
+    background:linear-gradient(135deg, var(--surface) 0%, var(--bg-2) 100%);
+    border:1px solid var(--line-strong);
+    border-radius:20px;
+    padding:22px 24px;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:10px;
-    padding:10px 11px;
-    border-radius:10px;
-    border:0;
-    background:transparent;
-    color:var(--text);
-    font-family:inherit;
-    font-size:.83rem;
-    font-weight:500;
-    text-align:left;
-    cursor:pointer;
-    transition:background .18s, color .18s;
+    gap:18px;
+    box-shadow:0 18px 44px rgba(0,0,0,.45), 0 0 28px var(--accent-glow);
+    overflow:hidden;
   }
-  .dropdown-item:hover{
-    background:var(--surface-hover);
+  .hero-copy h1{
+    font-family:'Space Grotesk','Inter',sans-serif;
+    font-size:clamp(1.35rem, 3.4vw, 2rem);
+    font-weight:800;
+    line-height:1.15;
+    margin-bottom:6px;
   }
-  .dropdown-item-left{
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
+  .hero-copy h1 span{
+    color:var(--accent-bright);
   }
-  .theme-swatch{
-    width:14px;
-    height:14px;
-    border-radius:50%;
-    border:1.5px solid rgba(255,255,255,.35);
+  .hero-copy p{
+    font-size:.85rem;
+    color:var(--muted);
+    max-width:540px;
+    margin-bottom:14px;
+  }
+  .hero-quick-btns{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .hero-dolphin-box{
+    width:205px;
+    height:140px;
     flex-shrink:0;
+    display:grid;
+    place-items:center;
+    filter:drop-shadow(0 0 22px var(--accent-glow));
+    animation:dolphinFloat 3.4s ease-in-out infinite;
   }
-  .swatch-black{background:#050507}
-  .swatch-darkgray{background:#2b303b}
-  .theme-check{
-    font-size:.78rem;
-    color:#4ade80;
-    font-weight:700;
-    opacity:0;
-  }
-  .dropdown-item.active .theme-check{opacity:1}
-  .dropdown-divider{
-    height:1px;
-    background:var(--line);
-    margin:6px 4px;
-  }
-  .dropdown-item.danger{
-    color:#ff8a8a;
-    font-weight:600;
-  }
-  .dropdown-item.danger:hover{
-    background:rgba(239,68,68,.16);
+  @keyframes dolphinFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
   }
 
-  .admin-content{padding:32px 0}
-  .admin-title{font-size:1.6rem;margin-bottom:6px}
-  .admin-sub{color:var(--muted);font-size:.88rem;margin-bottom:24px}
-
+  /* Stats Row */
   .stats-row{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px;
   }
   .stat-card{
     background:var(--surface);
@@ -510,44 +654,63 @@
     -webkit-backdrop-filter:blur(10px);
     border:1px solid var(--line);
     border-radius:16px;
-    padding:18px;
+    padding:16px;
   }
-  .stat-card small{display:block;font-size:.74rem;color:var(--muted);margin-bottom:4px}
+  .stat-card small{display:block;font-size:.73rem;color:var(--muted);margin-bottom:4px}
   .stat-card b{font-size:1.35rem;color:var(--text)}
 
-  .admin-table{
-    width:100%;border-collapse:collapse;
+  /* Add APK / Product Box */
+  .add-apk-box{
+    background:var(--surface);
+    border:1px solid var(--line-strong);
+    border-radius:16px;
+    padding:18px;
+    margin-bottom:18px;
+  }
+  .add-apk-grid{
+    display:grid;
+    grid-template-columns:74px 1.2fr 1.6fr 120px auto;
+    gap:10px;
+    align-items:end;
+  }
+
+  /* Products Table */
+  .table-wrap{
+    width:100%;
+    overflow-x:auto;
+    border-radius:16px;
+    border:1px solid var(--line);
     background:var(--surface);
     backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  }
+  .admin-table{
+    width:100%;
+    border-collapse:collapse;
   }
   .admin-table th,.admin-table td{
-    padding:14px 16px;text-align:left;font-size:.85rem;
+    padding:13px 14px;text-align:left;font-size:.84rem;
     border-bottom:1px solid var(--line);vertical-align:top;
   }
   .admin-table th{
-    background:var(--bg-2);font-size:.74rem;text-transform:uppercase;
+    background:var(--bg-2);font-size:.72rem;text-transform:uppercase;
     letter-spacing:.08em;color:var(--muted);font-weight:700;
   }
   .admin-table tr:last-child td{border-bottom:0}
   .admin-table td input{
-    width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);
-    background:rgba(5,5,7,.65);color:var(--text);font-family:inherit;font-size:.83rem;
+    width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);
+    background:rgba(4,8,18,.68);color:var(--text);font-family:inherit;font-size:.82rem;
   }
-  [data-theme="darkgray"] .admin-table td input{
-    background:rgba(22,25,31,.72);
-  }
-  .prod-name{font-weight:600;display:flex;align-items:center;gap:8px}
-  .admin-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .prod-name{font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .admin-actions{display:flex;gap:5px;flex-wrap:wrap}
 
+  /* Vault & Messages Sections */
   .admin-section-box{
-    margin-top:36px;
+    margin-top:28px;
     background:var(--surface);
     backdrop-filter:blur(10px);
     -webkit-backdrop-filter:blur(10px);
     border:1px solid var(--line);
-    border-radius:16px;padding:22px;
+    border-radius:16px;padding:20px;
   }
   .admin-section-head{
     display:flex;justify-content:space-between;align-items:center;
@@ -564,145 +727,315 @@
   .vault-item-note{font-size:.81rem;color:var(--accent-soft);margin-bottom:10px;white-space:pre-line}
 
   .msg-list{display:grid;gap:12px}
-  .msg-card{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .msg-card{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:15px}
   .msg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}
   .msg-sender{font-weight:700;font-size:.9rem}
   .msg-meta{font-size:.75rem;color:var(--muted)}
   .msg-subj{font-size:.82rem;color:var(--accent-soft);font-weight:600;margin-bottom:6px}
-  .msg-body{font-size:.85rem;color:var(--text);white-space:pre-line;margin-bottom:12px}
+  .msg-body{font-size:.84rem;color:var(--text);white-space:pre-line;margin-bottom:12px}
   .msg-actions{display:flex;gap:8px;flex-wrap:wrap}
 
+  /* Notifikasi Mengambang Elegan di Sebelah Atas (Menggantikan Kotak Hijau Bawah) */
   .toast{
-    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
-    background:#15803d;color:#fff;padding:12px 24px;border-radius:12px;
-    font-weight:600;font-size:.88rem;z-index:400;transition:transform .35s var(--ease-silk);
-    max-width:90vw;text-align:center;
+    position:fixed;
+    top:74px;
+    left:50%;
+    transform:translateX(-50%) translateY(-18px) scale(.96);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    min-width:240px;
+    max-width:min(460px, calc(100vw - 28px));
+    padding:10px 14px;
+    border-radius:999px;
+    background:rgba(8,16,32,.92);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(56,189,248,.4);
+    box-shadow:0 14px 36px rgba(0,0,0,.62), 0 0 22px rgba(29,125,250,.24);
+    color:#f8fafc;
+    font-weight:600;
+    font-size:.81rem;
+    letter-spacing:.01em;
+    line-height:1.35;
+    z-index:350;
+    overflow:hidden;
+    transition:
+      transform .34s var(--ease-silk),
+      opacity .28s var(--ease-silk),
+      visibility .28s;
   }
-  .toast.show{transform:translateX(-50%) translateY(0)}
-  .toast.err{background:#b91c1c}
-
-  @media(prefers-reduced-motion:reduce){
-    .entry-splash,.splash-emblem,.impact-ring,.tf-part,.splash-caption-wrap,.splash-rule,.splash-actions{
-      animation:none!important;
-      opacity:1!important;
-      transform:none!important;
-      width:auto!important;
-    }
+  .toast.show{
+    transform:translateX(-50%) translateY(0) scale(1);
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+  }
+  .toast.err{
+    border-color:rgba(248,113,113,.45);
+    box-shadow:0 14px 36px rgba(0,0,0,.62), 0 0 22px rgba(239,68,68,.22);
+  }
+  .toast-dot{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    font-size:.74rem;
+    font-weight:800;
+    background:rgba(16,185,129,.18);
+    color:#34d399;
+    border:1px solid rgba(52,211,153,.45);
+    box-shadow:0 0 12px rgba(16,185,129,.35);
+  }
+  .toast.err .toast-dot{
+    background:rgba(239,68,68,.18);
+    color:#f87171;
+    border-color:rgba(248,113,113,.45);
+    box-shadow:0 0 12px rgba(239,68,68,.35);
+  }
+  .toast-text{
+    flex:1;
+    min-width:0;
+    text-align:left;
+  }
+  .toast-close{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    border:0;
+    background:rgba(255,255,255,.06);
+    color:var(--muted);
+    font-size:.72rem;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:background .18s, color .18s;
+  }
+  .toast-close:hover{
+    background:rgba(255,255,255,.14);
+    color:#fff;
+  }
+  .toast-progress{
+    position:absolute;
+    left:16px;
+    right:16px;
+    bottom:0;
+    height:2px;
+    border-radius:2px;
+    background:linear-gradient(90deg, #34d399, #38bdf8);
+    transform-origin:left center;
+    transform:scaleX(0);
+  }
+  .toast.err .toast-progress{
+    background:linear-gradient(90deg, #f87171, #fb923c);
+  }
+  .toast.show .toast-progress{
+    animation:toastCountdown 2.8s linear forwards;
+  }
+  @keyframes toastCountdown{
+    from{transform:scaleX(1)}
+    to{transform:scaleX(0)}
   }
 
-  @media(max-width:860px){
+  @media(max-width:920px){
+    .add-apk-grid{grid-template-columns:1fr 1fr}
     .stats-row{grid-template-columns:repeat(2,1fr)}
     .vault-grid{grid-template-columns:1fr}
   }
+  /* Responsif Kartu Produk pada Layar Mobile agar Tidak Terpotong ke Samping */
   @media(max-width:720px){
-    .stats-row{grid-template-columns:1fr}
-    .admin-table th:nth-child(2),.admin-table td:nth-child(2){display:none}
-    .logo-text{font-size:.85rem;letter-spacing:.1em}
-    .admin-badge{font-size:.63rem;padding:3px 8px}
-    .splash-cmd-title{letter-spacing:.16em}
+    .table-wrap{
+      background:transparent;
+      border:0;
+      overflow:visible;
+    }
+    .admin-table, .admin-table tbody, .admin-table tr, .admin-table td{
+      display:block;
+      width:100%;
+    }
+    .admin-table thead{
+      display:none;
+    }
+    .admin-table tr{
+      background:var(--surface);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      margin-bottom:12px;
+    }
+    .admin-table tr:last-child{
+      margin-bottom:0;
+    }
+    .admin-table td{
+      padding:0;
+      border-bottom:0;
+      min-width:0 !important;
+    }
+    .admin-table td:nth-child(2){
+      display:none;
+    }
+    .admin-table td:nth-child(1){
+      margin-bottom:10px;
+    }
+    .admin-table td:nth-child(3){
+      margin-bottom:10px;
+    }
+    .prod-name{
+      white-space:normal;
+    }
+  }
+  @media(max-width:640px){
+    .hero-banner{flex-direction:column;text-align:center;padding:18px 16px}
+    .hero-quick-btns{justify-content:center}
+    .hero-dolphin-box{width:175px;height:120px}
+    .add-apk-grid{grid-template-columns:1fr}
+    .admin-badge{display:none}
+    .logo-text{font-size:.82rem;letter-spacing:.09em}
+    .toast{top:70px;border-radius:16px}
   }
 </style>
 </head>
 <body>
 
-<!-- Background Hitam Transparan dengan Watermark Logo Berlian-Perisai di Tengah -->
+<!-- Definisi Gradien & Simbol Lumba-Lumba Sibernetik Permanen (Tidak Pernah Terhapus) -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <linearGradient id="finoraDolphinTop" x1="20" y1="20" x2="180" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="45%" stop-color="#1d7dfa"/>
+      <stop offset="100%" stop-color="#0b1f44"/>
+    </linearGradient>
+    <linearGradient id="finoraDolphinBelly" x1="35" y1="55" x2="155" y2="115" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="finoraOrbitalRing" x1="10" y1="95" x2="210" y2="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#1d7dfa" stop-opacity="0.2"/>
+    </linearGradient>
+    <symbol id="cyber-dolphin-logo" viewBox="0 0 220 150">
+      <!-- Cincin Orbital Belakang -->
+      <path d="M 32 108 C 52 134, 152 122, 198 54" stroke="url(#finoraOrbitalRing)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <!-- Sirip Punggung Atas -->
+      <path d="M 106 38 C 114 20, 127 14, 134 15 C 129 25, 127 34, 129 42 Z" fill="url(#finoraDolphinTop)" stroke="#7dd3fc" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Ekor Bercabang (Tail Flukes) -->
+      <path d="M 164 82 C 178 88, 194 86, 206 78 C 197 91, 188 97, 178 99 C 188 106, 194 116, 196 126 C 183 119, 171 110, 162 98 Z" fill="url(#finoraDolphinTop)" stroke="#7dd3fc" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Tubuh Utama Bagian Atas (Zirah Biru Sibernetik) -->
+      <path d="M 22 76 C 32 72, 41 68, 46 61 C 58 41, 86 32, 118 38 C 144 43, 162 62, 172 88 L 160 95 C 145 76, 122 66, 92 68 C 66 70, 44 77, 22 76 Z" fill="url(#finoraDolphinTop)" stroke="#7dd3fc" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Perut Bagian Bawah (Silver-Chrome Metalik) -->
+      <path d="M 24 77 C 46 84, 72 87, 98 85 C 122 83, 144 86, 160 95 C 148 102, 126 105, 100 103 C 72 101, 44 92, 24 77 Z" fill="url(#finoraDolphinBelly)" stroke="#cbd5e1" stroke-width="1.4" stroke-linejoin="round"/>
+      <!-- Sirip Dada (Pectoral Fin) -->
+      <path d="M 86 84 C 94 102, 108 114, 120 117 C 115 104, 110 93, 104 84 Z" fill="url(#finoraDolphinTop)" stroke="#7dd3fc" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Garis Panel Sirkuit Zirah -->
+      <path d="M 62 54 C 82 48, 108 49, 132 58" stroke="#bae6fd" stroke-width="1.2" stroke-dasharray="5 3" fill="none" opacity="0.8"/>
+      <!-- Inti Reaktor Kepala (Cyber Core) -->
+      <circle cx="72" cy="59" r="8.5" fill="#040b18" stroke="#38bdf8" stroke-width="2.2"/>
+      <circle cx="72" cy="59" r="3.8" fill="#38bdf8"/>
+      <!-- Mata Sensor -->
+      <ellipse cx="52" cy="66" rx="4.2" ry="2.4" transform="rotate(-14 52 66)" fill="#e0f2fe"/>
+      <!-- Cincin Orbital Depan (Melintasi Tubuh) -->
+      <path d="M 18 92 C 44 114, 132 102, 188 44" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Background Transparan dengan Watermark Lumba-Lumba Sibernetik -->
 <div class="bg-watermark" aria-hidden="true">
-  <svg viewBox="0 0 200 200" fill="none">
-    <defs>
-      <linearGradient id="wmMetalLight" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="50%" stop-color="#9aa3b2"/>
-        <stop offset="100%" stop-color="#4b5362"/>
-      </linearGradient>
-      <linearGradient id="wmMetalDark" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#353b47"/>
-        <stop offset="100%" stop-color="#111319"/>
-      </linearGradient>
-      <linearGradient id="wmGoldRim" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#e2d1a7"/>
-        <stop offset="100%" stop-color="#8b7a54"/>
-      </linearGradient>
-    </defs>
-    <polygon points="62,32 94,32 82,45 50,45" fill="url(#wmMetalDark)" stroke="url(#wmMetalLight)" stroke-width="2"/>
-    <polygon points="138,32 106,32 118,45 150,45" fill="url(#wmMetalDark)" stroke="url(#wmMetalLight)" stroke-width="2"/>
-    <polygon points="94,32 100,24 106,32 100,45" fill="url(#wmMetalLight)"/>
-    <polygon points="40,52 66,52 84,122 52,82" fill="url(#wmMetalDark)" stroke="url(#wmMetalLight)" stroke-width="2"/>
-    <polygon points="160,52 134,52 116,122 148,82" fill="url(#wmMetalDark)" stroke="url(#wmMetalLight)" stroke-width="2"/>
-    <polygon points="96,42 74,66 96,128 96,92 84,68 96,54" fill="url(#wmMetalLight)"/>
-    <polygon points="104,42 126,66 104,128 104,92 116,68 104,54" fill="url(#wmMetalDark)" stroke="url(#wmGoldRim)" stroke-width="1.5"/>
-    <polygon points="100,58 110,69 100,82 90,69" fill="url(#wmGoldRim)"/>
-    <path d="M46 92 C58 134 78 156 100 172 C122 156 142 134 154 92 L138 106 C128 134 114 148 100 160 C86 148 72 134 62 106 Z" fill="url(#wmMetalDark)" stroke="url(#wmGoldRim)" stroke-width="1.8"/>
-  </svg>
+  <svg viewBox="0 0 220 150"><use href="#cyber-dolphin-logo"/></svg>
 </div>
 
-<!-- Animasi Masuk ala Transformers (Perlambat & Halus + COMMAND & CONTROL CENTER) -->
-<div class="entry-splash playing" id="entrySplash" aria-hidden="false">
+<!-- Animasi Masuk Cybernetic Dolphin -->
+<div class="entry-splash playing" id="entrySplash" aria-hidden="false" onclick="window.dismissSplash()">
   <div class="splash-inner">
     <div class="splash-emblem-wrap" aria-hidden="true">
       <div class="impact-ring"></div>
-      <svg class="splash-emblem" viewBox="0 0 200 200" fill="none">
-        <defs>
-          <linearGradient id="spMetalLight" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="50%" stop-color="#a3acb9"/>
-            <stop offset="100%" stop-color="#4e5665"/>
-          </linearGradient>
-          <linearGradient id="spMetalDark" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2f3542"/>
-            <stop offset="100%" stop-color="#0f1117"/>
-          </linearGradient>
-          <linearGradient id="spGoldRim" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ebd9ad"/>
-            <stop offset="100%" stop-color="#8c7a52"/>
-          </linearGradient>
-        </defs>
-        <g class="tf-part tf-top">
-          <polygon points="62,32 94,32 82,45 50,45" fill="url(#spMetalDark)" stroke="url(#spMetalLight)" stroke-width="2"/>
-          <polygon points="138,32 106,32 118,45 150,45" fill="url(#spMetalDark)" stroke="url(#spMetalLight)" stroke-width="2"/>
-          <polygon points="94,32 100,24 106,32 100,45" fill="url(#spMetalLight)"/>
-        </g>
-        <g class="tf-part tf-left">
-          <polygon points="40,52 66,52 84,122 52,82" fill="url(#spMetalDark)" stroke="url(#spMetalLight)" stroke-width="2"/>
-        </g>
-        <g class="tf-part tf-right">
-          <polygon points="160,52 134,52 116,122 148,82" fill="url(#spMetalDark)" stroke="url(#spMetalLight)" stroke-width="2"/>
-        </g>
-        <g class="tf-part tf-core">
-          <polygon points="96,42 74,66 96,128 96,92 84,68 96,54" fill="url(#spMetalLight)"/>
-          <polygon points="104,42 126,66 104,128 104,92 116,68 104,54" fill="url(#spMetalDark)" stroke="url(#spGoldRim)" stroke-width="1.5"/>
-          <polygon points="100,58 110,69 100,82 90,69" fill="url(#spGoldRim)"/>
-        </g>
-        <g class="tf-part tf-shield">
-          <path d="M46 92 C58 134 78 156 100 172 C122 156 142 134 154 92 L138 106 C128 134 114 148 100 160 C86 148 72 134 62 106 Z" fill="url(#spMetalDark)" stroke="url(#spGoldRim)" stroke-width="1.8"/>
-        </g>
-      </svg>
+      <svg class="splash-emblem" viewBox="0 0 220 150"><use href="#cyber-dolphin-logo"/></svg>
     </div>
     <div class="splash-caption-wrap">
-      <h1 class="splash-title">FINORA ADMIN</h1>
-      <div class="splash-cmd-title">COMMAND &amp; CONTROL CENTER</div>
+      <h1 class="splash-title">FINORATECH</h1>
+      <div class="splash-cmd-title">ADMIN COMMAND PORTAL</div>
     </div>
     <div class="splash-rule"></div>
     <div class="splash-actions">
-      <button type="button" class="splash-skip" id="skipSplashBtn">Masuk Langsung →</button>
+      <button type="button" class="splash-skip" id="skipSplashBtn" onclick="event.stopPropagation(); window.dismissSplash();">Masuk Langsung &rarr;</button>
     </div>
   </div>
 </div>
+
+<!-- Skrip Sinkron Instan agar Splash Screen Dijamin Selalu Terbuka -->
+<script>
+(function(){
+  var splashTimers = [];
+  function clearSplashTimers(){
+    while (splashTimers.length) {
+      clearTimeout(splashTimers.pop());
+    }
+  }
+  window.dismissSplash = function(){
+    clearSplashTimers();
+    var el = document.getElementById('entrySplash');
+    if (!el) return;
+    el.classList.add('hide');
+    el.setAttribute('aria-hidden', 'true');
+    setTimeout(function(){
+      if (el) {
+        el.style.display = 'none';
+        el.classList.remove('playing');
+      }
+    }, 680);
+  };
+  window.playSplash = function(){
+    clearSplashTimers();
+    var el = document.getElementById('entrySplash');
+    if (!el) return;
+    el.style.display = 'grid';
+    el.setAttribute('aria-hidden', 'false');
+    el.classList.remove('hide', 'playing');
+    void el.offsetWidth;
+    el.classList.add('playing');
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    splashTimers.push(setTimeout(window.dismissSplash, reduced ? 400 : 1500));
+    splashTimers.push(setTimeout(function(){
+      var s = document.getElementById('entrySplash');
+      if (s && s.style.display !== 'none') {
+        s.style.display = 'none';
+        s.classList.add('hide');
+      }
+    }, 2100));
+  };
+  var reducedInit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  splashTimers.push(setTimeout(window.dismissSplash, reducedInit ? 400 : 1500));
+  splashTimers.push(setTimeout(function(){
+    var s = document.getElementById('entrySplash');
+    if (s && s.style.display !== 'none') {
+      s.style.display = 'none';
+      s.classList.add('hide');
+    }
+  }, 2100));
+})();
+</script>
 
 <!-- Layar Login -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <span class="brand-lockup">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 100 100" fill="none">
-          <polygon points="50,8 88,24 82,66 50,92 18,66 12,24" fill="#050507" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="miter"/>
-          <polygon points="50,24 68,46 50,68 32,46" fill="#ffffff"/>
-          <rect x="45" y="72" width="10" height="8" fill="#ffffff"/>
-        </svg>
+        <svg viewBox="0 0 220 150"><use href="#cyber-dolphin-logo"/></svg>
       </span>
       <span class="logo-text">FINORATECH</span>
     </span>
-    <h2 id="modalTitle">🔐 Login Admin</h2>
-    <p class="muted" id="modalDesc">Masuk untuk mengelola tautan APK produk, cadangan kode website utama, dan pesan masuk.</p>
+    <h2 id="modalTitle">🔐 Login Admin Portal</h2>
+    <p class="muted" id="modalDesc">Masuk dengan akun Firebase Admin untuk mengelola tautan APK produk, cadangan kode website, dan pesan masuk.</p>
 
     <div class="setup-link-wrap" id="setupToggleWrap" style="display:none">
       <button type="button" class="setup-link" id="toggleSetupMode">Buat akun admin pertama</button>
@@ -713,7 +1046,10 @@
       <div class="field"><label for="adminPass">Password</label><input type="password" id="adminPass" placeholder="Password" autocomplete="current-password"></div>
       <div class="err" id="loginErr">Username atau password salah.</div>
       <div class="actions">
-        <button type="button" class="btn btn-primary" id="loginSubmit" style="width:100%">Masuk</button>
+        <button type="button" class="btn btn-primary" id="loginSubmit" style="width:100%">Masuk ke Admin Portal</button>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+        <button type="button" class="btn btn-ghost btn-sm" id="demoPreviewBtn" style="width:100%">👁 Lihat Pratinjau Dashboard (Mode Demo)</button>
       </div>
     </div>
 
@@ -731,77 +1067,128 @@
   </div>
 </div>
 
-<!-- Dashboard Admin -->
-<div id="adminPanel">
-  <div class="admin-header">
-    <div class="container">
-      <div class="header-left">
-        <span class="brand-lockup">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 100 100" fill="none">
-              <polygon points="50,8 88,24 82,66 50,92 18,66 12,24" fill="#050507" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="miter"/>
-              <polygon points="50,24 68,46 50,68 32,46" fill="#ffffff"/>
-              <rect x="45" y="72" width="10" height="8" fill="#ffffff"/>
-            </svg>
-          </span>
-          <span class="logo-text">FINORATECH</span>
-        </span>
-        <span class="admin-badge">● Admin Console</span>
+<!-- Laci Menu Samping (Slide-Out Drawer dari Tombol Strip 3) -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="admin-drawer" id="adminDrawer" aria-label="Menu Navigasi Admin">
+  <div>
+    <div class="drawer-top">
+      <span class="brand-lockup">
+        <span class="brand-mark"><svg viewBox="0 0 220 150"><use href="#cyber-dolphin-logo"/></svg></span>
+        <span class="logo-text">FINORATECH</span>
+      </span>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Tutup Menu">&#10005;</button>
+    </div>
+
+    <div class="drawer-user-card">
+      <div>
+        <div style="font-size:.68rem;color:var(--muted)">Sesi Aktif</div>
+        <strong id="drawerAdminName">Admin</strong>
       </div>
+      <span class="admin-badge" id="drawerSessionBadge" style="display:inline-block">● Firebase</span>
+    </div>
 
-      <!-- Menu Pojok Kanan -->
-      <div class="header-menu-wrap" id="headerMenuWrap">
-        <button type="button" class="menu-trigger" id="menuTriggerBtn" aria-label="Menu Admin" aria-expanded="false" aria-haspopup="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"/>
-            <line x1="4" y1="12" x2="20" y2="12"/>
-            <line x1="4" y1="17" x2="20" y2="17"/>
-          </svg>
-        </button>
+    <div class="drawer-section-label">Navigasi Portal</div>
+    <nav class="drawer-nav">
+      <button type="button" class="drawer-link active" data-nav-target="top">
+        <span class="drawer-link-left"><span>🏠</span><span>Dashboard Awal</span></span>
+        <span>&rarr;</span>
+      </button>
+      <button type="button" class="drawer-link" data-nav-target="productsSection">
+        <span class="drawer-link-left"><span>📦</span><span>Kelola &amp; Tambah APK</span></span>
+        <span>&rarr;</span>
+      </button>
+      <button type="button" class="drawer-link" data-nav-target="codeVaultSection">
+        <span class="drawer-link-left"><span>🗂️</span><span>Cadangan Kode HTML</span></span>
+        <span>&rarr;</span>
+      </button>
+      <button type="button" class="drawer-link" data-nav-target="messagesSection">
+        <span class="drawer-link-left"><span>📩</span><span>Pesan Masuk Kontak</span></span>
+        <span>&rarr;</span>
+      </button>
+    </nav>
 
-        <div class="admin-dropdown" id="adminDropdown" role="menu">
-          <div class="dropdown-label">Tampilan Tema</div>
-          <button type="button" class="dropdown-item active" data-theme-option="black" role="menuitem">
-            <span class="dropdown-item-left">
-              <span class="theme-swatch swatch-black"></span>
-              <span>Hitam Pekat</span>
-            </span>
-            <span class="theme-check">✓</span>
-          </button>
-          <button type="button" class="dropdown-item" data-theme-option="darkgray" role="menuitem">
-            <span class="dropdown-item-left">
-              <span class="theme-swatch swatch-darkgray"></span>
-              <span>Abu-abu Tua</span>
-            </span>
-            <span class="theme-check">✓</span>
-          </button>
-
-          <div class="dropdown-divider"></div>
-
-          <button type="button" class="dropdown-item" id="replayIntroBtn" role="menuitem">
-            <span class="dropdown-item-left">
-              <span>↻</span>
-              <span>Putar Intro Logo</span>
-            </span>
-          </button>
-
-          <div class="dropdown-divider"></div>
-
-          <button type="button" class="dropdown-item danger" id="adminLogout" role="menuitem">
-            <span class="dropdown-item-left">
-              <span>⎋</span>
-              <span>Keluar Admin Console</span>
-            </span>
-          </button>
-        </div>
-      </div>
+    <div class="drawer-section-label">Pengaturan Tema</div>
+    <div class="theme-grid">
+      <button type="button" class="theme-btn active" data-theme-option="cyberblue">
+        <span style="display:inline-flex;align-items:center;gap:8px"><span class="theme-swatch" style="background:#1d7dfa"></span>Cyber Blue (Default)</span>
+        <span class="t-check">&#10003;</span>
+      </button>
+      <button type="button" class="theme-btn" data-theme-option="black">
+        <span style="display:inline-flex;align-items:center;gap:8px"><span class="theme-swatch" style="background:#050507"></span>Hitam Pekat</span>
+        <span class="t-check"></span>
+      </button>
+      <button type="button" class="theme-btn" data-theme-option="darkgray">
+        <span style="display:inline-flex;align-items:center;gap:8px"><span class="theme-swatch" style="background:#2b303b"></span>Abu-abu Tua</span>
+        <span class="t-check"></span>
+      </button>
+      <button type="button" class="theme-btn" data-theme-option="emerald">
+        <span style="display:inline-flex;align-items:center;gap:8px"><span class="theme-swatch" style="background:#10b981"></span>Emerald Matrix</span>
+        <span class="t-check"></span>
+      </button>
+      <button type="button" class="theme-btn" data-theme-option="violet">
+        <span style="display:inline-flex;align-items:center;gap:8px"><span class="theme-swatch" style="background:#8b5cf6"></span>Royal Violet</span>
+        <span class="t-check"></span>
+      </button>
     </div>
   </div>
 
-  <div class="container admin-content">
-    <h1 class="admin-title">Kelola Link APK &amp; Produk</h1>
-    <p class="admin-sub">Perbarui tautan atau status tiap aplikasi (termasuk Kalkulator, FinoraTools Demo, dan FinoraWeb). Perubahan otomatis tersinkron ke halaman utama FINORATECH.</p>
+  <div style="display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--line)">
+    <button type="button" class="btn btn-ghost btn-sm" id="replayIntroBtn" style="width:100%">↻ Putar Intro Logo</button>
+    <button type="button" class="btn btn-danger btn-sm" id="adminLogout" style="width:100%">⎋ Keluar / Kembali ke Login</button>
+  </div>
+</aside>
 
+<!-- Dashboard Admin -->
+<div id="adminPanel">
+  <header class="admin-header">
+    <div class="container">
+      <div class="header-left">
+        <!-- Tombol Strip 3 untuk Membuka Slide-Out Drawer -->
+        <button type="button" class="icon-trigger" id="openDrawerBtn" aria-label="Buka Menu Samping">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <span class="brand-lockup" onclick="returnToHome()" style="cursor:pointer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 220 150"><use href="#cyber-dolphin-logo"/></svg>
+          </span>
+          <span class="logo-text">FINORATECH</span>
+        </span>
+        <span class="admin-badge" id="headerModeBadge">● Admin Portal</span>
+      </div>
+
+      <!-- Tombol Kanan: Langsung Kembali ke Awal (Dashboard Utama) -->
+      <div class="header-right">
+        <button type="button" class="icon-trigger home-btn" id="backToHomeBtn" title="Kembali ke Dashboard Awal">
+          <span>🏠</span>
+          <span>Awal</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Banner Lumba-Lumba Sibernetik -->
+    <section class="hero-banner" id="heroTopSection">
+      <div class="hero-copy">
+        <h1>FinoraTech <span>Admin Portal</span></h1>
+        <p>Pusat kendali distribusi link APK ekosistem, cadangan kode website utama, pengaturan tema, dan pesan pengunjung secara real-time melalui Firebase.</p>
+        <div class="hero-quick-btns">
+          <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('newProdName').focus()">+ Tambah APK Baru</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('openDrawerBtn').click()">🎨 Ganti Tema</button>
+          <a href="https://finoratech6.github.io/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">🌐 Buka Situs Utama</a>
+        </div>
+      </div>
+      <div class="hero-dolphin-box" aria-hidden="true">
+        <svg width="100%" height="100%" viewBox="0 0 220 150"><use href="#cyber-dolphin-logo"/></svg>
+      </div>
+    </section>
+
+    <!-- Statistik -->
     <div class="stats-row">
       <div class="stat-card">
         <small>Total Produk Ekosistem</small>
@@ -821,27 +1208,66 @@
       </div>
     </div>
 
-    <table class="admin-table">
-      <thead>
-        <tr>
-          <th>Produk</th>
-          <th>Ikon</th>
-          <th>Link / Tujuan</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody id="adminTableBody"></tbody>
-    </table>
-    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-      <button type="button" class="btn btn-primary" id="adminSaveAll">💾 Simpan Semua</button>
-      <button type="button" class="btn btn-ghost" id="adminReset">↺ Reset ke Default</button>
-    </div>
+    <!-- Seksi Kelola & Tambah APK -->
+    <section id="productsSection">
+      <div class="add-apk-box">
+        <div style="font-weight:700;font-size:.95rem;margin-bottom:4px">➕ Tambah Produk / Link APK Baru ke Firebase</div>
+        <p class="muted" style="font-size:.78rem;margin-bottom:12px">Produk baru akan langsung tersimpan ke database utama dan muncul di halaman situs FINORATECH.</p>
+        <div class="add-apk-grid">
+          <div class="field" style="margin-bottom:0">
+            <label for="newProdIcon">Ikon</label>
+            <input type="text" id="newProdIcon" value="📱" maxlength="4">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="newProdName">Nama Aplikasi / APK</label>
+            <input type="text" id="newProdName" placeholder="Contoh: Finora Kalkulator APK">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="newProdApk">Link Unduhan APK / URL</label>
+            <input type="text" id="newProdApk" placeholder="https://github.com/.../app.apk">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="newProdType">Tipe</label>
+            <select id="newProdType">
+              <option value="apk">APK</option>
+              <option value="link">Link</option>
+              <option value="demo">Demo</option>
+              <option value="soon">Soon</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" id="addNewProductBtn" style="height:42px">+ Tambah</button>
+        </div>
+        <div class="field" style="margin-top:10px;margin-bottom:0">
+          <label for="newProdDesc">Deskripsi Singkat Aplikasi (Opsional)</label>
+          <input type="text" id="newProdDesc" placeholder="Deskripsi singkat yang tampil di kartu produk halaman utama...">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th>Ikon</th>
+              <th>Link / Tujuan APK</th>
+              <th>Tipe &amp; Bagikan</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" id="adminSaveAll">💾 Simpan Semua Perubahan</button>
+        <button type="button" class="btn btn-ghost" id="adminReset">↺ Reset ke Default</button>
+      </div>
+    </section>
 
     <!-- Catatan & Cadangan Kode Website Utama -->
-    <div class="admin-section-box" id="codeVaultSection">
+    <section class="admin-section-box" id="codeVaultSection">
       <div class="admin-section-head">
         <div>
-          <h3 style="font-size:1.1rem;margin-bottom:4px">🗂️ Catatan &amp; Cadangan Kode Website Utama</h3>
+          <h3 style="font-size:1.08rem;margin-bottom:4px">🗂️ Catatan &amp; Cadangan Kode Website Utama</h3>
           <p class="muted" style="font-size:.82rem">Simpan versi kode <code>index.html</code> dan catatan pembaruan agar tidak hilang saat diotak-atik.</p>
         </div>
         <button type="button" class="btn btn-ghost btn-sm" id="clearVaultFormBtn">🧹 Bersihkan Form</button>
@@ -851,11 +1277,11 @@
         <div>
           <div class="field">
             <label for="vaultLabel">Judul Versi / Label Pembaruan</label>
-            <input type="text" id="vaultLabel" placeholder="Contoh: v1.4 — Tambah Modal Kalkulator & FinoraWeb Demo">
+            <input type="text" id="vaultLabel" placeholder="Contoh: v1.5 — Update Daftar APK & Portal">
           </div>
           <div class="field">
             <label for="vaultNote">Catatan Perubahan / Catatan Admin</label>
-            <input type="text" id="vaultNote" placeholder="Contoh: Aman sebelum eksperimen animasi header atau perubahan layout">
+            <input type="text" id="vaultNote" placeholder="Contoh: Aman sebelum eksperimen animasi header">
           </div>
           <div class="field">
             <label for="vaultCode">Kode HTML Website Utama (<code>index.html</code>)</label>
@@ -877,12 +1303,13 @@
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="admin-section-box">
+    <!-- Pesan Masuk Kontak -->
+    <section class="admin-section-box" id="messagesSection">
       <div class="admin-section-head">
         <div>
-          <h3 style="font-size:1.1rem;margin-bottom:4px">📩 Pesan Masuk Kontak</h3>
+          <h3 style="font-size:1.08rem;margin-bottom:4px">📩 Pesan Masuk Kontak</h3>
           <p class="muted" style="font-size:.82rem">Pesan pengunjung dari formulir kontak halaman utama (<code>contact_messages</code>).</p>
         </div>
         <button type="button" class="btn btn-ghost btn-sm" id="refreshMessagesBtn">🔄 Muat Ulang</button>
@@ -890,13 +1317,19 @@
       <div class="msg-list" id="adminMessagesList">
         <p class="muted" style="font-size:.85rem">Memuat pesan masuk...</p>
       </div>
-    </div>
+    </section>
   </div>
 </div>
 
-<div class="toast" id="toast">Berhasil!</div>
+<!-- Notifikasi Mengambang Elegan di Sebelah Atas -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-dot" id="toastDot">✓</span>
+  <span class="toast-text" id="toastText">Berhasil!</span>
+  <button type="button" class="toast-close" id="toastCloseBtn" aria-label="Tutup Notifikasi">&#10005;</button>
+  <span class="toast-progress" id="toastProgress"></span>
+</div>
 
-<script type="module">
+<script>
 const firebaseConfig = {
   apiKey: "AIzaSyD11WprQilt0Ybur45wcR2J-UU0U6fygQQ",
   authDomain: "finoratech-b9a6d.firebaseapp.com",
@@ -908,106 +1341,146 @@ const firebaseConfig = {
   measurementId: "G-6GDDGB2NC9"
 };
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, set, get, push, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-
 let db = null;
+let fbRef = null;
+let fbSet = null;
+let fbGet = null;
+let fbPush = null;
+let fbRemove = null;
 let firebaseReady = false;
-try {
-  const app = initializeApp(firebaseConfig);
-  db = getDatabase(app);
-  firebaseReady = true;
-} catch(e) {
-  console.warn('Firebase error:', e.message);
+
+async function initFirebaseWithTimeout(){
+  try {
+    const timeoutPromise = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Firebase timeout')), 3500)
+    );
+    const loadPromise = Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js")
+    ]);
+    const [appMod, dbMod] = await Promise.race([loadPromise, timeoutPromise]);
+    const app = appMod.initializeApp(firebaseConfig);
+    db = dbMod.getDatabase(app);
+    fbRef = dbMod.ref;
+    fbSet = dbMod.set;
+    fbGet = dbMod.get;
+    fbPush = dbMod.push;
+    fbRemove = dbMod.remove;
+    firebaseReady = true;
+  } catch (e) {
+    firebaseReady = false;
+    console.warn('Mode lokal aktif (Firebase tidak terjangkau):', e && e.message);
+  }
 }
 
-/* Tema Hitam & Abu-abu Tua */
+/* Sistem Pengaturan Tema */
 const THEME_STORAGE_KEY = 'finora_admin_theme';
+const VALID_THEMES = ['cyberblue', 'black', 'darkgray', 'emerald', 'violet'];
+const THEME_NAMES = {
+  cyberblue: 'Cyber Blue',
+  black: 'Hitam Pekat',
+  darkgray: 'Abu-abu Tua',
+  emerald: 'Emerald Matrix',
+  violet: 'Royal Violet'
+};
+
 function applyTheme(themeName, notify = false){
-  const validTheme = themeName === 'darkgray' ? 'darkgray' : 'black';
+  const validTheme = VALID_THEMES.includes(themeName) ? themeName : 'cyberblue';
   document.documentElement.setAttribute('data-theme', validTheme);
   try { localStorage.setItem(THEME_STORAGE_KEY, validTheme); } catch {}
   document.querySelectorAll('[data-theme-option]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.themeOption === validTheme);
+    const isMatch = btn.dataset.themeOption === validTheme;
+    btn.classList.toggle('active', isMatch);
+    const chk = btn.querySelector('.t-check');
+    if (chk) chk.textContent = isMatch ? '✓' : '';
   });
   if (notify) {
-    showToast(validTheme === 'darkgray' ? 'Tema diubah ke Abu-abu Tua' : 'Tema diubah ke Hitam Pekat');
+    showToast('Tema diubah ke ' + THEME_NAMES[validTheme]);
   }
 }
-applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'black', false);
+applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'cyberblue', false);
 
-/* Menu Dropdown Pojok Kanan */
-const menuTriggerBtn = document.getElementById('menuTriggerBtn');
-const adminDropdown = document.getElementById('adminDropdown');
-const headerMenuWrap = document.getElementById('headerMenuWrap');
+/* Slide-Out Drawer (Tombol Strip 3 + Gestur Usap Layar) */
+const adminDrawer = document.getElementById('adminDrawer');
+const drawerBackdrop = document.getElementById('drawerBackdrop');
 
-function closeDropdown(){
-  adminDropdown?.classList.remove('open');
-  menuTriggerBtn?.setAttribute('aria-expanded', 'false');
+function openDrawer(){
+  adminDrawer?.classList.add('open');
+  drawerBackdrop?.classList.add('open');
 }
-function toggleDropdown(){
-  const isOpen = adminDropdown.classList.toggle('open');
-  menuTriggerBtn.setAttribute('aria-expanded', String(isOpen));
+function closeDrawer(){
+  adminDrawer?.classList.remove('open');
+  drawerBackdrop?.classList.remove('open');
 }
 
-menuTriggerBtn?.addEventListener('click', (e) => {
-  e.stopPropagation();
-  toggleDropdown();
-});
-
-document.addEventListener('click', (e) => {
-  if (headerMenuWrap && !headerMenuWrap.contains(e.target)) {
-    closeDropdown();
-  }
-});
+document.getElementById('openDrawerBtn')?.addEventListener('click', openDrawer);
+document.getElementById('closeDrawerBtn')?.addEventListener('click', closeDrawer);
+drawerBackdrop?.addEventListener('click', closeDrawer);
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeDropdown();
+  if (e.key === 'Escape') closeDrawer();
+});
+
+let touchStartX = 0;
+let touchStartY = 0;
+document.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }
+}, { passive: true });
+
+document.addEventListener('touchend', (e) => {
+  if (e.changedTouches.length !== 1) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+  if (dy > 60) return;
+  if (touchStartX < 36 && dx > 65) openDrawer();
+  if (adminDrawer?.classList.contains('open') && dx < -65) closeDrawer();
+}, { passive: true });
+
+/* Navigasi Drawer & Tombol Kembali ke Awal */
+window.returnToHome = function(){
+  closeDrawer();
+  document.querySelectorAll('.drawer-link').forEach(b => {
+    b.classList.toggle('active', b.dataset.navTarget === 'top');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('Kembali ke Dashboard Awal');
+};
+
+document.getElementById('backToHomeBtn')?.addEventListener('click', window.returnToHome);
+
+document.querySelectorAll('.drawer-link').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.navTarget;
+    document.querySelectorAll('.drawer-link').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    closeDrawer();
+    if (target === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const el = document.getElementById(target);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+  });
 });
 
 document.querySelectorAll('[data-theme-option]').forEach(btn => {
   btn.addEventListener('click', () => {
     applyTheme(btn.dataset.themeOption, true);
-    closeDropdown();
   });
 });
 
-/* Splash Intro */
-const entrySplash = document.getElementById('entrySplash');
-let splashTimer = null;
-
-function dismissSplash(){
-  if (!entrySplash || entrySplash.classList.contains('hide')) return;
-  clearTimeout(splashTimer);
-  entrySplash.classList.add('hide');
-  entrySplash.setAttribute('aria-hidden', 'true');
-  setTimeout(() => {
-    entrySplash.style.display = 'none';
-    entrySplash.classList.remove('playing');
-  }, 920);
-}
-
-function playSplash(){
-  if (!entrySplash) return;
-  clearTimeout(splashTimer);
-  entrySplash.style.display = 'grid';
-  entrySplash.setAttribute('aria-hidden', 'false');
-  entrySplash.classList.remove('hide', 'playing');
-  void entrySplash.offsetWidth;
-  entrySplash.classList.add('playing');
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  splashTimer = setTimeout(dismissSplash, prefersReduced ? 550 : 3650);
-}
-
-document.getElementById('skipSplashBtn')?.addEventListener('click', dismissSplash);
 document.getElementById('replayIntroBtn')?.addEventListener('click', () => {
-  closeDropdown();
-  playSplash();
+  closeDrawer();
+  if (typeof window.playSplash === 'function') window.playSplash();
 });
 
-const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-splashTimer = setTimeout(dismissSplash, prefersReduced ? 550 : 3650);
-
+/* Data & Konfigurasi Firebase Asli */
 const DEFAULT_PRODUCTS = [
   { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Catat arus kas, atur anggaran bulanan, dan pantau target tabungan dalam satu dasbor yang aman.', apk:'', type:'soon' },
   { id:'catatan',  icon:'📒', name:'Catatan Pro',     desc:'Tulis ide, ringkasan kerja, dan daftar tugas harian dengan tampilan fokus yang bebas gangguan.', apk:'', type:'soon' },
@@ -1015,28 +1488,52 @@ const DEFAULT_PRODUCTS = [
   { id:'learn',    icon:'🎓', name:'FinoraLearn',     desc:'Belajar konsep praktis lewat latihan interaktif bertahap yang menyesuaikan ritme pemahamanmu.', apk:'#learn-demo', type:'demo' },
   { id:'ai',       icon:'🤖', name:'FinoraAI',        desc:'Asisten tanya jawab cepat untuk membantu merangkum ide, menyusun langkah kerja, dan menjawab pertanyaan harian.', apk:'#demo', type:'demo' },
   { id:'kalkulator', icon:'🧮', name:'Kalkulator',    desc:'Simulasi proyeksi nilai akhir dan cek cepat rasio fundamental langsung di browser.', apk:'#kalkulator-modal', type:'demo' },
-  { id:'tools',    icon:'🛠️', name:'FinoraTools Demo', desc:'Coba demo utilitas cepat (pembagian nominal & target persentase) langsung di browser.', apk:'#finoratools-demo', type:'demo' },
-  { id:'web',      icon:'🌐', name:'FinoraWeb',       desc:'Bangun halaman web yang ringan, responsif, dan siap tampil profesional untuk kebutuhan personal maupun usaha.', apk:'#finoraweb-demo', type:'demo' }
+  { id:'tools',    icon:'🛠️', name:'FinoraTools',     desc:'Kumpulan alat digital produktivitas: konverter, generator, utilitas.', apk:'#finoratools-demo', type:'demo' },
+  { id:'web',      icon:'🌐', name:'FinoraWeb',       desc:'Layanan pembuatan website cepat, modern, dan responsif.', apk:'#finoraweb-demo', type:'demo' }
 ];
 
+const DEFAULT_IDS = new Set(DEFAULT_PRODUCTS.map(p => p.id));
 const ADMIN_LIST_KEY = 'finora_admins';
 const PRODUCTS_KEY = 'products';
 const MESSAGES_KEY = 'contact_messages';
 const CODE_VAULT_FIREBASE_KEY = 'admin_code_vault';
 const CODE_VAULT_LOCAL_KEY = 'finora_admin_code_vault_v1';
+const PRODUCTS_LOCAL_KEY = 'finora_admin_products_v1';
 
 let productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
 let vaultCache = [];
+let isDemoPreview = false;
 
 let toastTimer;
+function hideToast(){
+  const t = document.getElementById('toast');
+  if (t) t.classList.remove('show');
+  clearTimeout(toastTimer);
+}
 function showToast(msg, isErr=false){
   const t = document.getElementById('toast');
-  t.textContent = msg;
+  const txt = document.getElementById('toastText');
+  const dot = document.getElementById('toastDot');
+  const prog = document.getElementById('toastProgress');
+  if (!t || !txt || !dot) return;
+
+  txt.textContent = msg;
+  dot.textContent = isErr ? '!' : '✓';
   t.classList.toggle('err', isErr);
+
+  t.classList.remove('show');
+  if (prog) {
+    prog.style.animation = 'none';
+    void prog.offsetWidth;
+    prog.style.animation = '';
+  }
+  void t.offsetWidth;
   t.classList.add('show');
+
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  toastTimer = setTimeout(hideToast, 2800);
 }
+document.getElementById('toastCloseBtn')?.addEventListener('click', hideToast);
 
 function escapeAttr(s){ return String(s||'').replace(/"/g,'&quot;'); }
 function escapeHtml(s){
@@ -1055,15 +1552,25 @@ function updateStats(){
   if (vaultEl) vaultEl.textContent = String(vaultCache.length);
 }
 
+function saveProductsLocal(list){
+  try { localStorage.setItem(PRODUCTS_LOCAL_KEY, JSON.stringify(list)); } catch {}
+}
+function loadProductsLocal(){
+  try {
+    const parsed = JSON.parse(localStorage.getItem(PRODUCTS_LOCAL_KEY) || 'null');
+    return Array.isArray(parsed) && parsed.length ? parsed : null;
+  } catch { return null; }
+}
+
 async function getAdminList(){
   if (!firebaseReady) return {};
   try {
-    const snap = await get(ref(db, ADMIN_LIST_KEY));
+    const snap = await fbGet(fbRef(db, ADMIN_LIST_KEY));
     return snap.exists() ? snap.val() : {};
   } catch(e){ return {}; }
 }
 async function saveAdminList(list){
-  await set(ref(db, ADMIN_LIST_KEY), list);
+  await fbSet(fbRef(db, ADMIN_LIST_KEY), list);
 }
 async function hashPassword(pw){
   const enc = new TextEncoder().encode(pw);
@@ -1072,9 +1579,12 @@ async function hashPassword(pw){
 }
 
 async function loadProducts(){
+  const localProds = loadProductsLocal();
+  if (localProds) productsCache = localProds;
+
   if (firebaseReady) {
     try {
-      const snap = await get(ref(db, PRODUCTS_KEY));
+      const snap = await fbGet(fbRef(db, PRODUCTS_KEY));
       if (snap.exists() && Array.isArray(snap.val())) {
         const remote = snap.val();
         const merged = DEFAULT_PRODUCTS.map(def => {
@@ -1085,8 +1595,9 @@ async function loadProducts(){
           if (r && r.id && !merged.some(m => m.id === r.id)) merged.push(r);
         });
         productsCache = merged;
-      } else {
-        await set(ref(db, PRODUCTS_KEY), DEFAULT_PRODUCTS);
+        saveProductsLocal(productsCache);
+      } else if (!isDemoPreview) {
+        await fbSet(fbRef(db, PRODUCTS_KEY), productsCache);
       }
     } catch(e) {}
   }
@@ -1095,44 +1606,141 @@ async function loadProducts(){
 
 function renderAdminTable(){
   const body = document.getElementById('adminTableBody');
-  body.innerHTML = productsCache.map((p, i) => `
-    <tr>
-      <td><span class="prod-name">${p.icon} ${escapeHtml(p.name)}</span></td>
-      <td style="font-size:1.4rem">${p.icon}</td>
-      <td>
-        <input type="text" class="apk-input" data-idx="${i}" value="${escapeAttr(p.apk)}" placeholder="https://... atau #anchor (kosongkan jika belum ada)">
-        <small class="muted" style="font-size:.72rem;display:block;margin-top:4px">Tipe: ${escapeHtml(p.type)}</small>
-      </td>
-      <td>
-        <div class="admin-actions">
-          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'apk')">APK</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'soon')">Soon</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'demo')">Demo</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'link')">Link</button>
-        </div>
-      </td>
-    </tr>
-  `).join('');
+  body.innerHTML = productsCache.map((p, i) => {
+    const isCustom = !DEFAULT_IDS.has(p.id);
+    return `
+      <tr>
+        <td>
+          <span class="prod-name">${escapeHtml(p.icon)} ${escapeHtml(p.name)}</span>
+          ${p.desc ? `<small class="muted" style="display:block;font-size:.73rem;max-width:260px;margin-top:3px">${escapeHtml(p.desc)}</small>` : ''}
+        </td>
+        <td style="font-size:1.35rem">${escapeHtml(p.icon)}</td>
+        <td style="min-width:210px">
+          <input type="text" class="apk-input" data-idx="${i}" value="${escapeAttr(p.apk)}" placeholder="https://... atau #anchor">
+          <small class="muted" style="font-size:.72rem;display:block;margin-top:4px">Tipe aktif: <strong style="color:var(--accent-bright)">${escapeHtml(p.type)}</strong></small>
+        </td>
+        <td>
+          <div class="admin-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'apk')">APK</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'soon')">Soon</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'demo')">Demo</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'link')">Link</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="shareProductLink(${i})" title="Salin Link APK">📋 Salin</button>
+            ${isCustom ? `<button type="button" class="btn btn-danger btn-sm" onclick="removeCustomProduct(${i})" title="Hapus Produk">🗑</button>` : ''}
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
   updateStats();
 }
 
 window.setType = function(idx, type){
   productsCache[idx].type = type;
   if (type === 'soon') productsCache[idx].apk = '';
+  saveProductsLocal(productsCache);
   renderAdminTable();
   showToast('Tipe diubah ke: ' + type);
 };
 
+window.shareProductLink = async function(idx){
+  const input = document.querySelector(`.apk-input[data-idx="${idx}"]`);
+  const val = input ? input.value.trim() : (productsCache[idx]?.apk || '');
+  if (!val) {
+    showToast('Link APK masih kosong.', true);
+    return;
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(val);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    showToast('Link disalin: ' + val);
+  } catch {
+    showToast('Gagal menyalin link.', true);
+  }
+};
+
+window.removeCustomProduct = async function(idx){
+  const item = productsCache[idx];
+  if (!item || !confirm(`Hapus produk "${item.name}" dari daftar?`)) return;
+  productsCache.splice(idx, 1);
+  saveProductsLocal(productsCache);
+  renderAdminTable();
+  if (firebaseReady && !isDemoPreview) {
+    try {
+      await fbSet(fbRef(db, PRODUCTS_KEY), productsCache);
+      showToast('Produk dihapus & Firebase diperbarui.');
+    } catch(e) {
+      showToast('Gagal memperbarui Firebase: ' + e.message, true);
+    }
+  } else {
+    showToast('Produk dihapus dari pratinjau lokal.');
+  }
+};
+
+document.getElementById('addNewProductBtn').addEventListener('click', async () => {
+  const icon = document.getElementById('newProdIcon').value.trim() || '📱';
+  const name = document.getElementById('newProdName').value.trim();
+  const apk = document.getElementById('newProdApk').value.trim();
+  const type = document.getElementById('newProdType').value;
+  const desc = document.getElementById('newProdDesc').value.trim() || `Aplikasi ${name} dalam ekosistem FINORATECH.`;
+
+  if (!name) {
+    showToast('Isi nama aplikasi / APK terlebih dahulu.', true);
+    return;
+  }
+
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString(36).slice(-4);
+  productsCache.push({
+    id: slug,
+    icon,
+    name,
+    desc,
+    apk: type === 'soon' ? '' : apk,
+    type
+  });
+
+  document.getElementById('newProdName').value = '';
+  document.getElementById('newProdApk').value = '';
+  document.getElementById('newProdDesc').value = '';
+
+  saveProductsLocal(productsCache);
+  renderAdminTable();
+
+  if (firebaseReady && !isDemoPreview) {
+    try {
+      await fbSet(fbRef(db, PRODUCTS_KEY), productsCache);
+      showToast(`"${name}" ditambahkan & disimpan ke Firebase!`);
+    } catch(e) {
+      showToast('Ditambahkan lokal, gagal simpan ke Firebase: ' + e.message, true);
+    }
+  } else {
+    showToast(`"${name}" ditambahkan ke daftar.`);
+  }
+});
+
 document.getElementById('adminSaveAll').addEventListener('click', async () => {
-  if (!firebaseReady) { showToast('Firebase belum siap!', true); return; }
   document.querySelectorAll('.apk-input').forEach(inp => {
     const idx = parseInt(inp.dataset.idx);
     productsCache[idx].apk = inp.value.trim();
   });
+  saveProductsLocal(productsCache);
+  updateStats();
+
+  if (!firebaseReady || isDemoPreview) {
+    showToast(isDemoPreview ? 'Tersimpan lokal (Mode Demo).' : 'Tersimpan lokal (Firebase offline).');
+    return;
+  }
   try {
-    await set(ref(db, PRODUCTS_KEY), productsCache);
-    updateStats();
-    showToast('Perubahan tersimpan ke situs utama!');
+    await fbSet(fbRef(db, PRODUCTS_KEY), productsCache);
+    showToast('Semua perubahan tersimpan ke situs utama!');
   } catch(e) {
     showToast('Gagal menyimpan: ' + e.message, true);
   }
@@ -1141,15 +1749,21 @@ document.getElementById('adminSaveAll').addEventListener('click', async () => {
 document.getElementById('adminReset').addEventListener('click', async () => {
   if (!confirm('Reset semua produk ke default?')) return;
   productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-  try {
-    await set(ref(db, PRODUCTS_KEY), productsCache);
-    renderAdminTable();
+  saveProductsLocal(productsCache);
+  renderAdminTable();
+  if (firebaseReady && !isDemoPreview) {
+    try {
+      await fbSet(fbRef(db, PRODUCTS_KEY), productsCache);
+      showToast('Data produk direset ke default.');
+    } catch(e) {
+      showToast('Gagal reset Firebase: ' + e.message, true);
+    }
+  } else {
     showToast('Data produk direset ke default.');
-  } catch(e) {
-    showToast('Gagal reset: ' + e.message, true);
   }
 });
 
+/* Code Vault */
 function saveVaultLocal(list){
   try { localStorage.setItem(CODE_VAULT_LOCAL_KEY, JSON.stringify(list)); } catch {}
 }
@@ -1164,7 +1778,7 @@ async function loadCodeVault(){
   vaultCache = loadVaultLocal();
   if (firebaseReady) {
     try {
-      const snap = await get(ref(db, CODE_VAULT_FIREBASE_KEY));
+      const snap = await fbGet(fbRef(db, CODE_VAULT_FIREBASE_KEY));
       if (snap.exists()) {
         const remoteList = Object.entries(snap.val()).map(([id, val]) => ({ id, ...(val || {}) }));
         remoteList.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
@@ -1222,9 +1836,9 @@ document.getElementById('saveCodeVaultBtn').addEventListener('click', async () =
     createdAt: new Date().toISOString()
   };
 
-  if (firebaseReady) {
+  if (firebaseReady && !isDemoPreview) {
     try {
-      const newRef = await push(ref(db, CODE_VAULT_FIREBASE_KEY), entry);
+      const newRef = await fbPush(fbRef(db, CODE_VAULT_FIREBASE_KEY), entry);
       entry.id = newRef.key;
     } catch {}
   }
@@ -1260,8 +1874,8 @@ window.deleteVaultItem = async function(idx){
   const item = vaultCache[idx];
   if (!item) return;
   if (!confirm('Hapus cadangan kode ini?')) return;
-  if (firebaseReady && item.id) {
-    try { await remove(ref(db, `${CODE_VAULT_FIREBASE_KEY}/${item.id}`)); } catch {}
+  if (firebaseReady && !isDemoPreview && item.id) {
+    try { await fbRemove(fbRef(db, `${CODE_VAULT_FIREBASE_KEY}/${item.id}`)); } catch {}
   }
   vaultCache.splice(idx, 1);
   saveVaultLocal(vaultCache);
@@ -1300,13 +1914,18 @@ document.getElementById('clearVaultFormBtn').addEventListener('click', () => {
   document.getElementById('vaultCode').value = '';
 });
 
+/* Contact Messages */
 async function loadAdminMessages(){
   const container = document.getElementById('adminMessagesList');
   const msgStat = document.getElementById('statMessages');
-  if (!firebaseReady) { container.innerHTML = `<p class="muted">Firebase belum siap.</p>`; return; }
+  if (!firebaseReady) {
+    if (msgStat) msgStat.textContent = '0';
+    container.innerHTML = `<p class="muted" style="font-size:.85rem">Mode offline / pratinjau lokal — pesan kontak Firebase akan tampil saat terhubung online.</p>`;
+    return;
+  }
   container.innerHTML = `<p class="muted" style="font-size:.85rem">Memuat pesan masuk...</p>`;
   try {
-    const snap = await get(ref(db, MESSAGES_KEY));
+    const snap = await fbGet(fbRef(db, MESSAGES_KEY));
     if (!snap.exists()) {
       if (msgStat) msgStat.textContent = '0';
       container.innerHTML = `<p class="muted" style="font-size:.85rem">Belum ada pesan masuk.</p>`;
@@ -1354,10 +1973,10 @@ window.copyContactEmail = async function(email){
 };
 
 window.deleteContactMessage = async function(msgId){
-  if (!msgId || !firebaseReady) return;
+  if (!msgId || !firebaseReady || isDemoPreview) return;
   if (!confirm('Hapus pesan ini secara permanen?')) return;
   try {
-    await remove(ref(db, `${MESSAGES_KEY}/${msgId}`));
+    await fbRemove(fbRef(db, `${MESSAGES_KEY}/${msgId}`));
     showToast('Pesan dihapus.');
     loadAdminMessages();
   } catch (e) {
@@ -1367,6 +1986,7 @@ window.deleteContactMessage = async function(msgId){
 
 document.getElementById('refreshMessagesBtn').addEventListener('click', loadAdminMessages);
 
+/* Login & Register Admin */
 const loginScreen = document.getElementById('loginScreen');
 const adminPanel = document.getElementById('adminPanel');
 const setupToggleWrap = document.getElementById('setupToggleWrap');
@@ -1376,7 +1996,23 @@ const registerFormDiv = document.getElementById('registerForm');
 const modalTitle = document.getElementById('modalTitle');
 const modalDesc = document.getElementById('modalDesc');
 
-function openDashboard(){
+function openDashboard(demoMode = false){
+  isDemoPreview = demoMode;
+  const activeUser = demoMode ? 'Mode Demo' : (sessionStorage.getItem('finora_admin_user') || 'Admin');
+  const drawerNameEl = document.getElementById('drawerAdminName');
+  const drawerBadgeEl = document.getElementById('drawerSessionBadge');
+  const headerBadgeEl = document.getElementById('headerModeBadge');
+
+  if (drawerNameEl) drawerNameEl.textContent = activeUser;
+  if (drawerBadgeEl) {
+    drawerBadgeEl.textContent = demoMode ? '● Pratinjau' : (firebaseReady ? '● Firebase' : '● Lokal');
+    drawerBadgeEl.classList.toggle('demo', demoMode);
+  }
+  if (headerBadgeEl) {
+    headerBadgeEl.textContent = demoMode ? '● Pratinjau Demo' : '● Admin Portal';
+    headerBadgeEl.classList.toggle('demo', demoMode);
+  }
+
   loginScreen.style.display = 'none';
   adminPanel.classList.add('show');
   loadProducts();
@@ -1394,8 +2030,8 @@ function setModalMode(mode){
   } else {
     loginFormDiv.style.display = 'block';
     registerFormDiv.style.display = 'none';
-    modalTitle.textContent = '🔐 Login Admin';
-    modalDesc.textContent = 'Masuk untuk mengelola tautan APK produk, cadangan kode website utama, dan pesan masuk.';
+    modalTitle.textContent = '🔐 Login Admin Portal';
+    modalDesc.textContent = 'Masuk dengan akun Firebase Admin untuk mengelola tautan APK produk, cadangan kode website, dan pesan masuk.';
     toggleSetupModeBtn.textContent = 'Buat akun admin pertama';
   }
 }
@@ -1406,17 +2042,27 @@ toggleSetupModeBtn.addEventListener('click', () => {
 });
 document.getElementById('regCancel').addEventListener('click', () => setModalMode('login'));
 
+document.getElementById('demoPreviewBtn').addEventListener('click', () => {
+  openDashboard(true);
+  showToast('Membuka pratinjau Admin Portal (Mode Demo)');
+});
+
 document.getElementById('loginSubmit').addEventListener('click', async () => {
   const u = document.getElementById('adminUser').value.trim();
   const p = document.getElementById('adminPass').value;
   const err = document.getElementById('loginErr');
   err.classList.remove('show');
   if (!u || !p) { err.textContent = 'Isi username dan password.'; err.classList.add('show'); return; }
+  if (!firebaseReady) {
+    err.textContent = 'Koneksi Firebase belum tersedia. Gunakan Mode Demo atau periksa jaringan.';
+    err.classList.add('show');
+    return;
+  }
   const admins = await getAdminList();
   const hash = await hashPassword(p);
   if (admins[u] && admins[u] === hash){
     sessionStorage.setItem('finora_admin_user', u);
-    openDashboard();
+    openDashboard(false);
     showToast('Selamat datang, ' + u + '!');
   } else {
     err.textContent = 'Username atau password salah.';
@@ -1436,6 +2082,7 @@ document.getElementById('regSubmit').addEventListener('click', async () => {
   if (!/^[a-zA-Z0-9_]+$/.test(u)) { err.textContent='Username hanya huruf, angka, underscore.'; err.classList.add('show'); return; }
   if (!p || p.length < 6) { err.textContent='Password minimal 6 karakter.'; err.classList.add('show'); return; }
   if (p !== p2) { err.textContent='Konfirmasi password tidak cocok.'; err.classList.add('show'); return; }
+  if (!firebaseReady) { err.textContent='Firebase sedang offline.'; err.classList.add('show'); return; }
 
   const admins = await getAdminList();
   if (admins[u]) { err.textContent='Username sudah terdaftar.'; err.classList.add('show'); return; }
@@ -1455,16 +2102,18 @@ document.getElementById('regSubmit').addEventListener('click', async () => {
 });
 
 document.getElementById('adminLogout').addEventListener('click', () => {
-  closeDropdown();
+  closeDrawer();
   sessionStorage.removeItem('finora_admin_user');
+  isDemoPreview = false;
   adminPanel.classList.remove('show');
   loginScreen.style.display = 'grid';
-  showToast('Berhasil keluar dari Admin Console.');
+  showToast('Berhasil keluar dari Admin Portal.');
 });
 
 (async function init(){
+  await initFirebaseWithTimeout();
   if (sessionStorage.getItem('finora_admin_user')) {
-    openDashboard();
+    openDashboard(false);
     return;
   }
   const admins = await getAdminList();
@@ -1474,3 +2123,4 @@ document.getElementById('adminLogout').addEventListener('click', () => {
 </script>
 </body>
 </html>
+```
